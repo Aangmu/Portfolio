@@ -1,4 +1,5 @@
 // projects.js – one object per project. Each project gets its own page.
+// Keep an EVEN number of pages in the book: with two projects they share one spread.
 //
 //   features: main features or your contributions (empty list = hidden)
 //   github / demo: leave 'TODO' (hidden on the site) until you have them,
@@ -6,56 +7,17 @@
 
 export const projects = [
   {
-    id: 'hall-booking',
-    title: 'Hall Booking Management System',
-    category: 'Java desktop application',
-    description:
-      'A Java GUI application for managing hall bookings, built with Object-Oriented Programming principles.',
-    technologies: ['Java', 'OOP', 'GUI'],
-    features: [
-      'Designed and developed the application using OOP principles',
-      'Implemented hall booking operations and user interactions',
-      'Debugged errors to keep booking operations accurate and reliable',
-    ],
-    github: 'TODO',
-    demo: 'TODO',
-  },
-  {
     id: 'smart-laundry',
     title: 'Smart Laundry Facility Simulation',
     category: 'Concurrent programming',
     description:
-      'A concurrent simulation of a smart laundry facility where 50 customer threads compete for shared machines and resources.',
+      'A Java program that recreates a busy self-service laundry, where fifty customers arrive together and must share a limited set of machines.',
     technologies: ['Java', 'Multithreading', 'Semaphores'],
     features: [
-      'Semaphore-based resource management with synchronisation and atomic variables for thread safety',
-      'Resource availability and failure handling, with performance statistics',
-      'Designed to prevent deadlocks',
-    ],
-    github: 'TODO',
-    demo: 'TODO',
-  },
-  {
-    id: 'restaurant',
-    title: 'Restaurant Management System',
-    category: 'Python application',
-    description: 'A restaurant management application with multiple user roles and responsibilities.',
-    technologies: ['Python'],
-    features: ['Multiple user roles, each with its own responsibilities', 'User workflows built for functionality, accuracy and usability'],
-    github: 'TODO',
-    demo: 'TODO',
-  },
-  {
-    id: 'learnbuddy',
-    title: 'LearnBuddy',
-    category: 'Web application planning & design',
-    description:
-      'The planning and design of an online programming learning platform, created for my Web Applications module.',
-    technologies: ['Audience analysis', 'Competitor research', 'User journeys'],
-    features: [
-      'Researched the audience and competitors to identify user needs and platform requirements',
-      'Designed the structure and features of the platform',
-      'Planned user journeys, learning features and role-based access',
+      'Each customer runs on its own thread, so the facility works in parallel',
+      'Semaphores and synchronised access stop two customers grabbing one machine',
+      'Handles machines breaking down and reports performance figures at the end',
+      'Deadlock-free design, so no customer waits forever',
     ],
     github: 'TODO',
     demo: 'TODO',
@@ -65,11 +27,12 @@ export const projects = [
     title: 'Retail Transactional Data Analysis',
     category: 'Data analysis',
     description:
-      'An analysis of retail transaction data to find trends, patterns and anomalies, and turn them into insights.',
+      'An R project that digs into a set of retail transactions to find out what the numbers are really saying: the trends, the repeating patterns and the records that don’t fit.',
     technologies: ['R', 'Data cleaning', 'Data visualisation'],
     features: [
-      'Cleaned, analysed and visualised transactional data',
-      'Applied analytical techniques to support data-driven decisions',
+      'Prepared the raw transaction data so it could be analysed reliably',
+      'Explored trends and patterns, and flagged unusual records',
+      'Presented the findings as charts and clear takeaways for decision-making',
     ],
     github: 'TODO',
     demo: 'TODO',

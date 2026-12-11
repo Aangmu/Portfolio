@@ -21,7 +21,10 @@ function ContentsPage({ contents, onNavigate }) {
               className="contents__link"
               onClick={() => onNavigate(entry.faceIndex)}
             >
-              <span className="contents__title">{entry.title}</span>
+              <span className="contents__title">
+                {/* ?? means: use contentsTitle if it exists, otherwise title */}
+                {entry.contentsTitle ?? entry.title}
+              </span>
               <span className="contents__dots" aria-hidden="true" />
               <span className="contents__number">{entry.number}</span>
             </button>

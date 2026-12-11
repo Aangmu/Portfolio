@@ -20,7 +20,6 @@ import ContentsPage from './ContentsPage.jsx'
 import AboutPage from './AboutPage.jsx'
 import EducationPage from './EducationPage.jsx'
 import SkillsPage from './SkillsPage.jsx'
-import ProjectsIndexPage from './ProjectsIndexPage.jsx'
 import ProjectPage from './ProjectPage.jsx'
 import ExperiencePage from './ExperiencePage.jsx'
 import CertificationsPage from './CertificationsPage.jsx'
@@ -28,13 +27,16 @@ import ContactPage from './ContactPage.jsx'
 import ContactFormPage from './ContactFormPage.jsx'
 import { projects } from '../data/projects.js'
 
-// One page per project, created automatically from projects.js
+// One page per project, created automatically from projects.js.
+// The first project page is where the "Projects" chapter starts,
+// so that one is listed on the Contents page as "Projects".
 const projectPages = projects.map((project, index) => ({
   id: `project-${project.id}`,
   title: project.title,
   Component: ProjectPage,
   props: { projectIndex: index },
-  isProject: true,
+  inContents: index === 0,
+  contentsTitle: 'Projects',
 }))
 
 const pagesInOrder = [
@@ -44,7 +46,6 @@ const pagesInOrder = [
   { id: 'about', title: 'About me', Component: AboutPage, inContents: true },
   { id: 'education', title: 'Education', Component: EducationPage, inContents: true },
   { id: 'skills', title: 'Technical skills', Component: SkillsPage, inContents: true },
-  { id: 'projects', title: 'Projects', Component: ProjectsIndexPage, inContents: true },
   ...projectPages, // the "..." spreads the project pages into this list
   { id: 'experience', title: 'Experience', Component: ExperiencePage, inContents: true },
   { id: 'certifications', title: 'Certifications', Component: CertificationsPage, inContents: true },
@@ -66,6 +67,5 @@ export const bookFaces = [{ id: 'cover', title: 'Cover' }, ...bookPages]
 // Helper: add each face's index so we know where to jump.
 const facesWithIndex = bookFaces.map((face, faceIndex) => ({ ...face, faceIndex }))
 
-// Entries for the Contents page and the Projects chapter opener.
+// Entries for the Contents page.
 export const contentsEntries = facesWithIndex.filter((face) => face.inContents)
-export const projectEntries = facesWithIndex.filter((face) => face.isProject)

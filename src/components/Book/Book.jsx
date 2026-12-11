@@ -11,7 +11,7 @@ import BookSpine from './BookSpine.jsx'
 import Leaf from './Leaf.jsx'
 import Page from './Page.jsx'
 import BookNavigation from '../Navigation/BookNavigation.jsx'
-import { bookFaces, contentsEntries, projectEntries } from '../../pages/bookLayout.js'
+import { bookFaces, contentsEntries } from '../../pages/bookLayout.js'
 import { useBookNavigation } from '../../hooks/useBookNavigation.js'
 import { useIsMobile } from '../../hooks/useIsMobile.js'
 
@@ -89,7 +89,6 @@ function Book() {
           {...face.props} // e.g. projectIndex for project pages
           title={face.title}
           contents={contentsEntries}
-          projectEntries={projectEntries}
           onNavigate={book.goToFace}
         />
       </Page>
