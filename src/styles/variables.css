@@ -1,0 +1,63 @@
+/* variables.css – every colour, font and size used in the site lives here.
+   Change a value once and it updates everywhere. */
+
+:root {
+  /* ---------- Colours (your sage and cream palette) ---------- */
+  --color-cover: #718568;        /* hardcover sage green */
+  --color-forest: #344638;       /* deep forest green: headings, buttons */
+  --color-paper: #f7f5ec;        /* main page background */
+  --color-sage-soft: #dde5d5;    /* soft sage: photo backdrop, light fills */
+  --color-sage: #a3b18a;         /* primary sage accent: decorations */
+  --color-text: #373b34;         /* main text */
+  --color-cream: #fefdf8;        /* light cream: text on the cover */
+  --color-text-muted: #5b6155;   /* secondary text (still readable on cream) */
+  --color-desk: #eceadf;         /* the "table" the book rests on */
+
+  /* ---------- Fonts ---------- */
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* ---------- Book size ----------
+     A page is 3:4 (width:height). clamp(min, preferred, max) lets
+     the page grow with the screen but never get too small or too big.
+     The preferred size is the SMALLER of: 42% of the screen width, or
+     what fits the screen height (leaving room for the navigation bar).
+     620px is the largest a page can get, on big monitors. */
+  --page-width: clamp(300px, min(46vw, (100vh - 150px) * 0.75), 620px);
+  --page-height: calc(var(--page-width) * 4 / 3);
+
+  /* ---------- Book construction ---------- */
+  --board-overhang: 8px;      /* how far the hard cover sticks out past the pages */
+  --book-thickness: 26px;     /* depth of the spine */
+
+  /* ---------- Textures (tiny SVGs, no image files needed) ----------
+     Paper: random "noise" at very low strength = subtle grain.
+     Linen: two sets of fine crossing lines = woven cloth. */
+  --texture-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .28 0 0 0 0 .2 .14 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --texture-linen:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 3px);
+
+  /* ---------- Motion ---------- */
+  --flip-duration: 1s;
+  --ease-book: cubic-bezier(0.65, 0.05, 0.36, 1); /* slow start, slow end */
+
+  /* ---------- Shadows ---------- */
+  --shadow-book: 0 24px 40px rgba(52, 70, 56, 0.28);
+}
+
+/* Tablets held upright have lots of height: use taller pages. */
+@media (max-width: 1100px) and (orientation: portrait) {
+  :root {
+    --page-height: min(calc(var(--page-width) * 1.6), 72vh);
+  }
+}
+
+/* Mobile: one page at a time, wider and taller. */
+@media (max-width: 767px) {
+  :root {
+    --page-width: min(88vw, 420px);
+    --page-height: min(calc(var(--page-width) * 1.65), 74vh);
+    --book-thickness: 18px;
+  }
+}

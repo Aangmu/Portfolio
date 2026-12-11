@@ -1,0 +1,392 @@
+/* book.css – the 3D book: stage, cover, spine, boards, leaves and navigation. */
+
+/* ---------- Stage: the "desk" the book sits on ----------
+   perspective = how far away the viewer is. Smaller = more dramatic 3D. */
+.book-stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1.25rem 1rem;
+  perspective: 2400px;
+  overflow: hidden;
+}
+
+/* ---------- The book ----------
+   Desktop: two pages wide. --spine-x is where the spine (the hinge) is. */
+.book {
+  --spine-x: var(--page-width);
+  position: relative;
+  width: calc(var(--page-width) * 2);
+  height: var(--page-height);
+  transform-style: preserve-3d; /* let children keep their own 3D positions */
+}
+
+.book--mobile {
+  --spine-x: 0px;
+  width: var(--page-width);
+  touch-action: pan-y; /* allow vertical scrolling, we handle horizontal swipes */
+}
+
+.book--closed {
+  cursor: pointer;
+}
+
+/* Soft shadow on the desk under the book */
+.book__shadow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -26px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(52, 70, 56, 0.28);
+  filter: blur(18px);
+  transform: translateZ(calc(var(--book-thickness) * -1 - 6px));
+  transition: left 1s var(--ease-book);
+}
+
+.book--desktop.book--closed .book__shadow {
+  left: 50%;
+}
+
+/* ---------- Back board (sits at the back of the book) ---------- */
+.book__base {
+  position: absolute;
+  top: 0;
+  left: var(--spine-x);
+  width: var(--page-width);
+  height: 100%;
+  transform: translateZ(calc(var(--book-thickness) * -1 - 2px));
+}
+
+.book__board {
+  position: absolute;
+  inset: calc(var(--board-overhang) * -1) calc(var(--board-overhang) * -1.25)
+    calc(var(--board-overhang) * -1) 0;
+  background-color: var(--color-cover);
+  background-image: var(--texture-linen);
+  border-radius: 3px 10px 10px 3px;
+  box-shadow: var(--shadow-book);
+}
+
+/* ---------- Spine ----------
+   Moved back by the book's thickness, then turned -90° so it faces left. */
+.book-spine {
+  position: absolute;
+  top: calc(var(--board-overhang) * -1);
+  left: calc(var(--spine-x) - 1px); /* 1px outside the hinge */
+  width: var(--book-thickness);
+  height: calc(100% + var(--board-overhang) * 2);
+  transform-origin: left center;
+  transform: translateZ(calc(var(--book-thickness) * -1)) rotateY(-90deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 0;
+  background:
+    var(--texture-linen),
+    linear-gradient(90deg, #5d6f55, var(--color-cover) 45%, #5d6f55);
+  border-radius: 6px;
+}
+
+/* The spine (seen only when closed) and the back board (seen only when
+   open) must never be visible together: browsers can sort these 3D layers
+   wrongly and paint the board over the cover. So we swap them halfway
+   through the opening/closing animation, when the cover is upright. */
+.book--open .book-spine,
+.book--closed .book__base {
+  visibility: hidden;
+  transition: visibility 0s 0.55s;
+}
+
+.book--closed .book-spine,
+.book--open .book__base {
+  visibility: visible;
+  transition: visibility 0s 0.55s;
+}
+
+.book-spine__title {
+  writing-mode: vertical-rl; /* text runs down the spine */
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: var(--color-cream);
+}
+
+.book-spine__band {
+  width: 70%;
+  height: 2px;
+  background: rgba(254, 253, 248, 0.45);
+}
+
+/* ---------- Layered paper edges beside the open pages ----------
+   Their width comes from --edge-left / --edge-right, set in Book.jsx:
+   the more pages you turn, the thicker the left stack gets. */
+.book__edge {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    #e3dfcf 0 1px,
+    var(--color-paper) 1px 2px
+  );
+  transform: translateZ(8px);
+  opacity: 0;
+  transition: opacity 0.4s, width 0.6s var(--ease-book);
+}
+
+.book__edge--left {
+  left: calc(var(--spine-x) - var(--page-width) - var(--edge-left));
+  width: var(--edge-left);
+  border-radius: 3px 0 0 3px;
+}
+
+.book__edge--right {
+  left: calc(var(--spine-x) + var(--page-width));
+  width: var(--edge-right);
+  border-radius: 0 3px 3px 0;
+}
+
+.book--desktop.book--open .book__edge {
+  opacity: 1;
+}
+
+/* ---------- Leaves (sheets of paper) ---------- */
+.leaf {
+  position: absolute;
+  top: 0;
+  left: var(--spine-x);
+  width: var(--page-width);
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: left center; /* the hinge is the spine */
+}
+
+.leaf__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden; /* hide a side when it faces away */
+  -webkit-backface-visibility: hidden;
+}
+
+/* The back side starts already turned around */
+.leaf__face--back {
+  transform: rotateY(180deg);
+}
+
+/* Shading that darkens a page as it lifts (strength is animated in Leaf.jsx) */
+.leaf__shadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.leaf__shadow--front {
+  background: linear-gradient(90deg, rgba(52, 70, 56, 0.05), rgba(52, 70, 56, 0.35));
+}
+
+.leaf__shadow--back {
+  background: linear-gradient(270deg, rgba(52, 70, 56, 0.05), rgba(52, 70, 56, 0.35));
+}
+
+/* Inside of the front board: green board edge around the first page */
+.leaf__face--board::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--board-overhang) * -1) 0 calc(var(--board-overhang) * -1)
+    calc(var(--board-overhang) * -1.25);
+  background-color: var(--color-cover);
+  background-image: var(--texture-linen);
+  border-radius: 10px 3px 3px 10px;
+}
+
+/* ---------- Front cover ---------- */
+.book-cover {
+  position: absolute;
+  inset: calc(var(--board-overhang) * -1) calc(var(--board-overhang) * -1.25)
+    calc(var(--board-overhang) * -1) 0;
+  display: flex;
+  background-color: var(--color-cover);
+  background-image: var(--texture-linen);
+  border-radius: 3px 10px 10px 3px;
+  color: var(--color-cream);
+  cursor: pointer;
+  /* hinge groove near the spine + a faint highlight on the edge */
+  box-shadow:
+    inset 16px 0 14px -12px rgba(0, 0, 0, 0.35),
+    inset -1px 0 0 rgba(255, 255, 255, 0.08);
+  container-type: inline-size; /* lets text size itself to the cover (cqi units) */
+}
+
+.book-cover__frame {
+  position: relative;
+  flex: 1;
+  margin: 7cqi 6cqi 7cqi 10cqi;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px solid rgba(254, 253, 248, 0.5);
+}
+
+.book-cover__frame::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(254, 253, 248, 0.22);
+  pointer-events: none;
+}
+
+/* Small text sits on a dark plate so it stays readable (good contrast) */
+.book-cover__plate {
+  margin: 0 0 6cqi;
+  padding: 0.45em 1.1em;
+  background: var(--color-forest);
+  font-size: clamp(0.65rem, 3cqi, 0.8rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.book-cover__name {
+  color: var(--color-cream);
+  font-size: clamp(2rem, 12cqi, 3.4rem);
+  line-height: 1.05;
+  padding: 0 1rem;
+}
+
+.book-cover__rule {
+  width: 3rem;
+  height: 1px;
+  margin: 5cqi 0 4cqi;
+  background: rgba(254, 253, 248, 0.6);
+}
+
+.book-cover__subtitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: clamp(1.1rem, 5.5cqi, 1.45rem);
+}
+
+.book-cover__open {
+  margin-top: 9cqi;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.6em 1.3em;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-forest);
+  color: var(--color-cream);
+  font: 500 0.85rem var(--font-body);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.book-cover__open:hover {
+  background: #2a3a2e;
+  transform: translateY(-2px);
+}
+
+/* ---------- Navigation bar ---------- */
+.book-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 2rem;
+}
+
+.book-nav__pages,
+.book-nav__shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.book-nav__label {
+  min-width: 8.5rem;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--color-forest);
+}
+
+.nav-button {
+  width: 44px; /* 44px = comfortable touch target */
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-sage);
+  border-radius: 50%;
+  background: var(--color-cream);
+  color: var(--color-forest);
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.nav-button:hover:not(:disabled) {
+  background: var(--color-forest);
+  color: var(--color-cream);
+  transform: translateY(-2px);
+}
+
+.nav-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.nav-text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 40px;
+  padding: 0 1rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-forest);
+  font: 500 0.9rem var(--font-body);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.nav-text-button:hover {
+  border-color: var(--color-sage);
+  background: var(--color-cream);
+}
+
+.book-nav__hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.book-nav__hint kbd {
+  padding: 0.1em 0.45em;
+  border: 1px solid var(--color-sage);
+  border-radius: 4px;
+  background: var(--color-cream);
+  font-family: var(--font-body);
+}
+
+@media (max-width: 767px) {
+  .book-stage {
+    gap: 1.75rem;
+  }
+
+  .book-nav {
+    gap: 0.75rem;
+  }
+}

@@ -1,0 +1,98 @@
+/* animations.css – small CSS animations.
+   (The big ones – cover and page turns – are done with Framer Motion.) */
+
+/* The "click to open" hint breathes gently so visitors notice it */
+@keyframes gentle-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.book-nav__hint {
+  animation: gentle-pulse 2.6s ease-in-out infinite;
+}
+
+/* The navigation bar fades up when the book opens */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.book-nav {
+  animation: fade-up 0.6s 0.5s both;
+}
+
+/* ---------- Page content fade-in ----------
+   When a page becomes visible (Page.jsx adds "is-visible"), its content
+   rises in one block after another.
+   When a page is turned away, its content hides only AFTER the page-turn
+   has finished (the 1.2s delay), so a turning page never looks blank. */
+.page__content > * > * {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0s 1.2s,
+    transform 0s 1.2s;
+}
+
+.page__content.is-visible > * > * {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s calc(0.25s + var(--reveal-step, 0) * 0.07s),
+    transform 0.6s calc(0.25s + var(--reveal-step, 0) * 0.07s) var(--ease-book);
+}
+
+/* A small delay for each block, one after another */
+.page__content > * > :nth-child(2) { --reveal-step: 1; }
+.page__content > * > :nth-child(3) { --reveal-step: 2; }
+.page__content > * > :nth-child(4) { --reveal-step: 3; }
+.page__content > * > :nth-child(5) { --reveal-step: 4; }
+.page__content > * > :nth-child(6) { --reveal-step: 5; }
+.page__content > * > :nth-child(n + 7) { --reveal-step: 6; }
+
+/* The decorative rule under each title "draws" itself in */
+.ornament-rule {
+  transform-origin: left;
+}
+
+.page__content .ornament-rule {
+  transform: scaleX(0);
+  transition: transform 0s 1.2s;
+}
+
+.page__content.is-visible .ornament-rule {
+  transform: scaleX(1);
+  transition: transform 0.8s 0.5s var(--ease-book);
+}
+
+.title-page .ornament-rule {
+  transform-origin: center;
+}
+
+/* Page numbers in the navigation bar slide in when they change */
+@keyframes number-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.book-nav__label span {
+  display: inline-block;
+  animation: number-in 0.4s var(--ease-book);
+}

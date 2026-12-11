@@ -1,0 +1,735 @@
+/* pages.css – the paper itself and the content printed on it. */
+
+/* ---------- A sheet of paper ---------- */
+.page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--color-paper);
+  background-image: var(--texture-paper);
+  container-type: inline-size; /* text sizes use cqi = % of the page width */
+}
+
+/* Shadow in the gutter: darker next to the spine, like a real open book */
+.page--right {
+  border-radius: 0 3px 3px 0;
+  background-image:
+    linear-gradient(90deg, rgba(52, 70, 56, 0.16), rgba(52, 70, 56, 0.04) 7%, transparent 14%),
+    var(--texture-paper);
+}
+
+.page--left {
+  border-radius: 3px 0 0 3px;
+  background-image:
+    linear-gradient(270deg, rgba(52, 70, 56, 0.16), rgba(52, 70, 56, 0.04) 7%, transparent 14%),
+    var(--texture-paper);
+}
+
+.page--blank {
+  background-image: var(--texture-paper);
+}
+
+/* Layout of everything printed on the page */
+.page__content {
+  flex: 1;
+  overflow-y: auto; /* if a section is ever too long, it scrolls inside the page */
+  /* The base text size follows the page width (cqi = 1% of the page).
+     Everything inside uses "em", so the whole layout scales with the book. */
+  font-size: clamp(11px, 3.4cqi, 18px);
+  padding: 8cqi 9cqi 12cqi;
+}
+
+.page--right .page__content {
+  padding-left: 11cqi; /* a bit more room on the spine side */
+}
+
+.page--left .page__content {
+  padding-right: 11cqi;
+}
+
+.page__number {
+  position: absolute;
+  bottom: 5cqi;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--color-text-muted);
+}
+
+.page--right .page__number {
+  right: 9cqi;
+}
+
+.page--left .page__number {
+  left: 9cqi;
+}
+
+/* ---------- Invisible "turn" strips on the outer edge ---------- */
+.page__turn {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(1.25rem, 7cqi, 2.25rem);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.page__turn--next {
+  right: 0;
+}
+
+.page__turn--prev {
+  left: 0;
+}
+
+/* On hover, a corner of the page "curls" up as a hint */
+.page__turn::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  transition: width 0.25s, height 0.25s;
+}
+
+.page__turn--next::after {
+  right: 0;
+  background: linear-gradient(315deg, var(--color-desk) 50%, #e6e1cf 50%, var(--color-cream));
+  box-shadow: -3px -3px 6px rgba(52, 70, 56, 0.15);
+}
+
+.page__turn--prev::after {
+  left: 0;
+  background: linear-gradient(45deg, var(--color-desk) 50%, #e6e1cf 50%, var(--color-cream));
+  box-shadow: 3px -3px 6px rgba(52, 70, 56, 0.15);
+}
+
+.page__turn:hover::after,
+.page__turn:focus-visible::after {
+  width: 28px;
+  height: 28px;
+}
+
+.page__turn:focus-visible {
+  outline-offset: -4px;
+}
+
+/* ---------- Shared text styles ---------- */
+.page-label {
+  margin: 0 0 0.6em;
+  font-size: 0.72em;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-forest);
+}
+
+.page-title {
+  font-size: clamp(1.6em, 8cqi, 2.4em);
+}
+
+.ornament-rule {
+  width: 3em;
+  height: 1px;
+  margin: 0.9em 0 1.1em;
+  background: var(--color-sage);
+}
+
+/* A tiny leaf-shaped diamond used as a decoration */
+.leaf-ornament {
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: 1.5em auto 0;
+  border-radius: 50% 0;
+  background: var(--color-sage);
+  transform: rotate(45deg);
+}
+
+/* ---------- Frontispiece (portrait page) ---------- */
+.frontispiece {
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.photo-frame {
+  position: relative;
+  width: 68cqi;
+  margin: 0;
+  padding: 4cqi 4cqi 13cqi;
+  background: var(--color-cream);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    0 12px 24px rgba(52, 70, 56, 0.18);
+  transform: rotate(-1.8deg);
+}
+
+.photo-frame__image {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--color-sage-soft); /* shows through the cut-out photo */
+}
+
+.photo-frame__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+}
+
+.photo-frame__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3.5cqi;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: clamp(0.95em, 4.6cqi, 1.2em);
+  color: var(--color-text-muted);
+}
+
+.photo-frame__corner {
+  position: absolute;
+  width: 7cqi;
+  height: 7cqi;
+  border: 0 solid var(--color-sage);
+}
+
+.photo-frame__corner--tl { top: -5px; left: -5px; border-width: 2px 0 0 2px; }
+.photo-frame__corner--tr { top: -5px; right: -5px; border-width: 2px 2px 0 0; }
+.photo-frame__corner--bl { bottom: -5px; left: -5px; border-width: 0 0 2px 2px; }
+.photo-frame__corner--br { bottom: -5px; right: -5px; border-width: 0 2px 2px 0; }
+
+/* ---------- Title page ---------- */
+.title-page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.title-page__name {
+  font-size: clamp(2em, 12cqi, 3.2em);
+}
+
+.title-page .ornament-rule {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.title-page__tagline {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: clamp(1.1em, 5.5cqi, 1.4em);
+}
+
+.title-page__location {
+  margin: 0.4em 0 0;
+  font-size: 0.85em;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Contents page ---------- */
+.contents__list {
+  list-style: none;
+  margin: 1.75em 0 0;
+  padding: 0;
+}
+
+.contents__link {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  padding: 0.55em 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: clamp(1.1em, 5.2cqi, 1.35em);
+  text-align: left;
+  cursor: pointer;
+}
+
+.contents__title {
+  transition: transform 0.25s, color 0.25s;
+}
+
+/* The dotted "leader" line between title and page number */
+.contents__dots {
+  flex: 1;
+  border-bottom: 1px dotted var(--color-sage);
+  transform: translateY(-0.3em);
+}
+
+.contents__number {
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.contents__link:hover .contents__title,
+.contents__link:focus-visible .contents__title {
+  color: var(--color-forest);
+  transform: translateX(4px);
+}
+
+/* =====================================================================
+   Phase 4 – portfolio content
+   ===================================================================== */
+
+/* ---------- Text ---------- */
+.lead {
+  margin: 0 0 0.8em;
+  font-family: var(--font-heading);
+  font-size: clamp(1.05em, 4.6cqi, 1.2em);
+  line-height: 1.45;
+  color: var(--color-text);
+}
+
+.body-text {
+  margin: 0 0 0.7em;
+  font-size: clamp(0.85em, 3.6cqi, 0.95em);
+  line-height: 1.65;
+}
+
+.mini-heading {
+  margin: 1.1em 0 0.5em;
+  font-family: var(--font-body);
+  font-size: 0.72em;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-forest);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font-size: 0.85em;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Tags (skills, interests, technologies) ---------- */
+.tag-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+}
+
+.tag {
+  padding: 0.2em 0.65em;
+  border: 1px solid var(--color-sage);
+  border-radius: 999px;
+  background: var(--color-cream);
+  font-size: clamp(0.72em, 2.9cqi, 0.8em);
+  color: var(--color-forest);
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.tag:hover {
+  background: var(--color-forest);
+  color: var(--color-cream);
+  transform: translateY(-1px);
+}
+
+/* ---------- Skills ---------- */
+/* Each skill group is one row: name on the left, tags on the right */
+.skill-groups {
+  display: grid;
+  gap: 0.6em;
+}
+
+.skill-group {
+  display: grid;
+  grid-template-columns: 7.4em 1fr;
+  gap: 0.75em;
+  align-items: start;
+}
+
+.skill-group .mini-heading {
+  margin: 0.35em 0 0;
+  line-height: 1.4;
+}
+
+/* ---------- Timeline (education, experience) ---------- */
+.timeline {
+  list-style: none;
+  margin: 0.5em 0 0;
+  padding: 0 0 0 1.25em;
+  border-left: 1px solid var(--color-sage);
+}
+
+.timeline__item {
+  position: relative;
+  padding-bottom: 1em;
+}
+
+/* the dot on the line */
+.timeline__item::before {
+  content: '';
+  position: absolute;
+  left: calc(-1.25em - 5px);
+  top: 0.35em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-paper);
+  border: 2px solid var(--color-cover);
+}
+
+.timeline__period {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0 0 0.2em;
+  font-size: 0.78em;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.timeline__title {
+  font-size: clamp(1.15em, 5.4cqi, 1.4em);
+}
+
+.timeline__place {
+  margin: 0.15em 0 0;
+  font-size: 0.9em;
+}
+
+.timeline__note {
+  margin: 0.15em 0 0;
+  font-size: 0.8em;
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.badge {
+  padding: 0.1em 0.6em;
+  border-radius: 999px;
+  background: var(--color-sage-soft);
+  font-size: 0.9em; /* relative to the date line it sits in */
+  font-weight: 500;
+  color: var(--color-forest);
+}
+
+/* ---------- Projects ---------- */
+.project-index {
+  list-style: none;
+  margin: 1.25em 0 0;
+  padding: 0;
+}
+
+.project-index__link {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  padding: 0.6em 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-sage-soft);
+  background: none;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.project-index__number {
+  font-family: var(--font-heading);
+  font-size: 1.4em;
+  color: var(--color-cover);
+}
+
+.project-index__text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-index__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1em, 4.6cqi, 1.15em);
+  line-height: 1.2;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.project-index__tech {
+  font-size: 0.75em;
+  color: var(--color-text-muted);
+}
+
+.project-index__page {
+  font-family: var(--font-heading);
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.project-index__link:hover .project-index__title,
+.project-index__link:focus-visible .project-index__title {
+  color: var(--color-forest);
+  transform: translateX(4px);
+}
+
+.feature-list {
+  margin: 0;
+  padding-left: 1.1em;
+  font-size: clamp(0.82em, 3.5cqi, 0.92em);
+  line-height: 1.55;
+}
+
+.feature-list li {
+  margin-bottom: 0.3em;
+}
+
+.feature-list li::marker {
+  color: var(--color-cover);
+}
+
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em;
+  margin-top: 1.4em;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 40px;
+  padding: 0 1.1em;
+  border: 1px solid var(--color-forest);
+  border-radius: 999px;
+  font: 500 0.85em var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.button--solid {
+  background: var(--color-forest);
+  color: var(--color-cream);
+}
+
+.button--outline {
+  background: transparent;
+  color: var(--color-forest);
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button--solid:hover {
+  background: #2a3a2e;
+}
+
+.button--outline:hover {
+  background: var(--color-forest);
+  color: var(--color-cream);
+}
+
+/* ---------- Certifications ---------- */
+.cert-list {
+  list-style: none;
+  margin: 0.5em 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9em;
+}
+
+.cert {
+  display: flex;
+  gap: 0.9em;
+  padding: 1em;
+  border: 1px solid var(--color-sage-soft);
+  border-radius: 8px;
+  background: var(--color-cream);
+}
+
+.cert__icon {
+  flex-shrink: 0;
+  font-size: 1.6em;
+  color: var(--color-cover);
+}
+
+.cert__title {
+  font-size: clamp(1.1em, 5cqi, 1.3em);
+}
+
+.cert__issuer {
+  margin: 0.2em 0 0.4em;
+  font-size: 0.85em;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Contact ---------- */
+.contact__email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  width: 100%;
+  margin: 0.4em 0 0;
+  padding: 0.75em 0.9em;
+  border: 1px solid var(--color-sage-soft);
+  border-radius: 8px;
+  background: var(--color-cream);
+  color: var(--color-forest);
+  font-size: 0.9em;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+a.contact__email:hover {
+  border-color: var(--color-cover);
+}
+
+.contact__professional {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6em;
+}
+
+.social-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 44px;
+  border-radius: 8px;
+  background: var(--color-forest);
+  color: var(--color-cream);
+  font-size: 0.9em;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.contact__personal {
+  display: flex;
+  gap: 0.7em;
+}
+
+.social-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-sage);
+  border-radius: 50%;
+  color: var(--color-forest);
+  font-size: 1.15em;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+a.social-button:hover {
+  background: #2a3a2e;
+  transform: translateY(-2px);
+}
+
+a.social-icon:hover {
+  background: var(--color-forest);
+  color: var(--color-cream);
+  transform: translateY(-2px);
+}
+
+/* Links you haven't filled in yet (only visible during npm run dev) */
+.is-placeholder {
+  opacity: 0.4;
+  border-style: dashed;
+  cursor: help;
+}
+
+/* ---------- Contact form ---------- */
+.contact-form {
+  display: grid;
+  gap: 0.7em;
+}
+
+.field {
+  display: grid;
+  gap: 0.25em;
+}
+
+.field label {
+  font-size: 0.78em;
+  font-weight: 500;
+  color: var(--color-forest);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.55em 0.7em;
+  border: 1px solid #c9d2bf;
+  border-radius: 6px;
+  background: var(--color-cream);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.9em;
+  resize: vertical;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--color-cover);
+  box-shadow: 0 0 0 3px rgba(113, 133, 104, 0.2);
+}
+
+.field [aria-invalid='true'] {
+  border-color: #a3453b;
+}
+
+.field__error {
+  margin: 0;
+  font-size: 0.75em;
+  color: #9b3d33; /* a muted red that still reads clearly on cream */
+}
+
+.contact-form .button {
+  justify-self: start;
+}
+
+.form-status {
+  min-height: 1.2em;
+  margin: 0;
+  font-size: 0.8em;
+  color: var(--color-forest);
+}
+
+.closing {
+  margin: 1.6em 0 0;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: clamp(1em, 4.6cqi, 1.15em);
+  line-height: 1.45;
+}
+
+.signature {
+  margin: 0.3em 0 0;
+  font-family: var(--font-heading);
+  font-size: 1.2em;
+  color: var(--color-forest);
+}
+
+.coursework {
+  margin: 0;
+  font-size: clamp(0.78em, 3.2cqi, 0.85em);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
