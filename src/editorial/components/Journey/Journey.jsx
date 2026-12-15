@@ -1,7 +1,6 @@
 import { journey } from '../../data/journey.js'
 import SectionHeading from '../../ui/SectionHeading.jsx'
 import Reveal from '../../ui/Reveal.jsx'
-import { Tape } from '../../ui/Paper.jsx'
 import './Journey.css'
 
 // Section 02 – a horizontal timeline, like a spread in a magazine.
@@ -32,7 +31,6 @@ export default function Journey({ number }) {
             >
               <span className="ed-journey-dot" aria-hidden="true" />
               <article className="ed-journey-card">
-                {index === 0 && <Tape className="ed-journey-tape" tone="sage" />}
                 <p className="ed-label ed-journey-meta">
                   <span className="ed-journey-number">{String(index + 1).padStart(2, '0')}</span>
                   {step.date && <span>{step.date}</span>}

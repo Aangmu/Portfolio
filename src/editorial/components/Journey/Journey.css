@@ -110,12 +110,6 @@
   box-shadow: var(--shadow-lift);
 }
 
-.ed-journey-tape {
-  top: -12px;
-  right: 16px;
-  rotate: 6deg;
-  width: 70px;
-}
 
 .ed-journey-meta {
   display: flex;
