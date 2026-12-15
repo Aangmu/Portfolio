@@ -35,10 +35,6 @@
     font-size: clamp(2.4rem, min(5vw, 7.5svh), 4.4rem);
   }
 
-  .ed-section .ed-section-label {
-    margin-bottom: 10px;
-  }
-
   .ed-section .ed-section-aside {
     margin-top: 8px;
   }

@@ -62,13 +62,6 @@
 }
 
 /* section headings */
-.ed-section-label {
-  display: flex;
-  gap: 10px;
-  color: var(--burgundy);
-  margin-bottom: 18px;
-}
-
 .ed-section-aside {
   margin-top: 14px;
   font-size: 1.35rem;
