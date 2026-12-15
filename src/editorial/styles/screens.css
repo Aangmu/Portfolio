@@ -110,29 +110,14 @@
     font-size: clamp(2rem, min(3.4vw, 5.5svh), 3rem);
   }
 
-  /* ---------- Projects: one at a time, with ← → ---------- */
-  .ed-projects .ed-project-pager {
-    display: flex;
+  /* ---------- Projects: the cylinder ---------- */
+  .ed-projects .ed-cyl-stage {
+    height: min(430px, 52svh);
+    margin-top: clamp(16px, 3svh, 32px);
   }
 
-  .ed-projects .ed-project-list {
-    margin-top: clamp(20px, 4svh, 40px);
-  }
-
-  .ed-projects .ed-project:not(.is-active) {
-    display: none;
-  }
-
-  /* an opened case study scrolls inside its card, so the section
-     still fits one screen */
-  .ed-projects .ed-project-details {
-    max-height: min(30svh, 300px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-
-  .ed-projects .ed-project-overview {
-    margin-top: 12px;
+  .ed-projects .ed-cyl-card {
+    min-height: min(370px, 46svh);
   }
 
   /* ---------- Education & Contact: a little tighter ---------- */

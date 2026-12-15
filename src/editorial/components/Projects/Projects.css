@@ -3,28 +3,10 @@
    ============================================ */
 .ed-projects {
   background: var(--ivory);
+  overflow-x: clip; /* the cards turning at the sides never widen the page */
 }
 
-.ed-project-list {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(64px, 8vw, 110px);
-  margin-top: 56px;
-}
-
-/* what it is on the left, the case file on the right */
-.ed-project {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  column-gap: clamp(36px, 6vw, 88px);
-  align-items: start; /* opening the case study doesn't move the text on the left */
-}
-
-.ed-project-summary {
-  padding-top: 20px;
-}
-
-/* ---------- summary ---------- */
+/* ---------- project text ---------- */
 .ed-project-category {
   color: var(--burgundy);
 }
@@ -45,14 +27,107 @@
   color: var(--ink-soft);
 }
 
-/* ---------- the case file card ---------- */
-.ed-project-case {
+/* ---------- the cylinder ----------
+   The stage gives the 3D depth; the cylinder (.ed-cyl) is turned by
+   Projects.jsx; each card sits on its side: rotateY(i × step) then pushed
+   out by the radius (--cyl-r). Cards facing away are hidden. */
+.ed-cyl-stage {
   position: relative;
-  padding: 44px 36px 34px;
-  background: var(--paper);
-  background-image: var(--grain);
-  box-shadow: var(--shadow-lift);
+  height: 430px;
+  margin-top: 36px;
+  perspective: 1600px;
+  perspective-origin: 50% 40%;
+  touch-action: pan-y; /* sideways drags turn it, up/down still scrolls */
+  cursor: grab;
+  user-select: none;
+}
+
+.ed-cyl-stage:active {
+  cursor: grabbing;
+}
+
+.ed-cyl-stage:focus-visible {
+  outline: 2px dashed rgba(105, 43, 64, 0.5);
+  outline-offset: 8px;
+  border-radius: 24px;
+}
+
+.ed-cyl {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+/* ---------- a card on the cylinder ---------- */
+.ed-cyl-card {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  width: var(--card-w);
+  min-height: 370px;
+  margin-left: calc(var(--card-w) / -2);
+  padding: 40px 34px 30px;
+  /* frosted glass that also works in 3D (no backdrop blur there) */
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 246, 249, 0.72));
+  border: 1px solid rgba(255, 255, 255, 0.85);
   border-top: 3px solid var(--burgundy);
+  border-radius: 22px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 0 30px rgba(255, 255, 255, 0.35),
+    0 24px 50px -22px rgba(105, 43, 64, 0.45);
+  backface-visibility: hidden;
+  transition:
+    opacity 0.5s var(--ease),
+    filter 0.5s var(--ease);
+}
+
+/* the sheen across the card */
+.ed-cyl-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0) 32%,
+    rgba(255, 255, 255, 0) 70%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+  pointer-events: none;
+}
+
+/* the cards to the side are a little faded; click one to turn to it */
+.ed-cyl-card:not(.is-front) {
+  opacity: 0.55;
+  filter: saturate(0.8);
+  cursor: pointer;
+}
+
+.ed-cyl-card:not(.is-front):hover {
+  opacity: 0.8;
+}
+
+.ed-cyl-card .ed-project-title {
+  margin-top: 10px;
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+}
+
+.ed-cyl-card .ed-project-overview {
+  margin-top: 12px;
+  font-size: 1.02rem;
+}
+
+.ed-cyl-card .ed-project-case-heading {
+  margin-top: auto; /* tools and button sit at the bottom of the card */
+  padding-top: 18px;
+}
+
+.ed-cyl-card .ed-project-toggle {
+  align-self: flex-start;
 }
 
 /* a label tab clipped to the top of the card */
@@ -110,18 +185,46 @@
   transform: translateY(-2px);
 }
 
-/* ---------- the case study, unfolded inside the card ---------- */
+/* ---------- the case study: a glass sheet that slides up over the cylinder ---------- */
+.ed-cyl-wrap {
+  position: relative;
+}
+
 .ed-project-details {
-  overflow: hidden;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 5;
+  width: min(820px, 100%);
+  max-height: 100%;
+  translate: -50% 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 20px;
+}
+
+/* #main … so it wins over the liquid-glass button rules, which set position */
+#main .ed-projects .ed-project-details .ed-project-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 1;
+  padding: 6px 14px;
+  border-radius: 999px;
 }
 
 .ed-project-sheet {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px 28px;
-  margin-top: 26px;
-  padding-top: 24px;
-  border-top: 1px dashed rgba(105, 43, 64, 0.35);
+  padding: 26px 30px;
+  /* nearly solid, so the card behind doesn't show through the text */
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.97), rgba(255, 248, 250, 0.92));
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 16px 36px -18px rgba(105, 43, 64, 0.35);
 }
 
 .ed-project-sheet dt {
@@ -159,14 +262,20 @@
 }
 
 /* ---------- tablet & phone: the card goes under the summary ---------- */
+/* ---------- tablet & phone: a narrower card, swipe to turn ---------- */
 @media (max-width: 860px) {
-  .ed-project {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 40px;
+  .ed-cyl-stage {
+    height: 470px;
+    perspective: 1100px;
   }
 
-  .ed-project-case {
-    padding: 40px 24px 26px;
+  .ed-cyl-card {
+    min-height: 410px;
+    padding: 38px 24px 24px;
+  }
+
+  .ed-project-sheet {
+    padding: 22px 20px;
   }
 }
 
@@ -182,8 +291,7 @@
   }
 }
 
-/* ---------- project pager (← 01 / 02 →) ----------
-   Shown only on computer screens; see styles/screens.css */
+/* ---------- project pager (← 01 / 02 →): turns the cylinder ---------- */
 .ed-projects-head {
   display: flex;
   align-items: flex-end;
@@ -192,7 +300,7 @@
 }
 
 .ed-project-pager {
-  display: none;
+  display: flex;
   align-items: center;
   gap: 14px;
   color: var(--burgundy);
