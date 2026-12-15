@@ -391,3 +391,10 @@
     content: ' ↙';
   }
 }
+
+/* ---------- snowfall ----------
+   z-index 2 and placed after the grid: in front of the portrait (also 2,
+   but earlier on the page), behind the text and notes (3). */
+.ed-hero-snow {
+  z-index: 2;
+}
