@@ -7,7 +7,6 @@ export const skillGroups = [
     id: 'development',
     title: 'Development',
     skills: ['Java', 'Python', 'JavaScript', 'HTML', 'CSS', 'React basics'],
-    note: 'Java → Smart Laundry',
   },
   {
     id: 'testing',
@@ -23,7 +22,6 @@ export const skillGroups = [
     id: 'data',
     title: 'Data & Analytics',
     skills: ['R', 'Power BI', 'SQL', 'MySQL'],
-    note: 'R → Retail analysis',
   },
   {
     id: 'tools',

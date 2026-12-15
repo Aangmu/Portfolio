@@ -107,7 +107,6 @@ export default function Skills({ number }) {
           id="skills-title"
           number={number}
           label="Skills"
-          aside="hover or tap a note to open it"
           className="ed-skills-heading"
         >
           Things I
