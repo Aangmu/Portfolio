@@ -82,9 +82,6 @@ export default function Education() {
             <div className="ed-road-track">
               <Walker className="ed-road-walker" />
             </div>
-            <p className="ed-hand ed-road-note" aria-hidden="true">
-              still walking →
-            </p>
           </li>
         </ol>
       </div>
