@@ -15,9 +15,9 @@ import './Projects.css'
 // Section 05 – the projects sit around a turning glass cylinder.
 // The one at the front faces you; the next ones curve away to the sides.
 //
-// Computers: scroll swap. The section pins in place while you scroll, and
-// the scroll turns the cylinder from one project to the next (each one
-// pauses at the front for a moment); then the page carries on.
+// Computers: with the cursor on the cylinder, the scroll wheel turns it
+// from one project to the next; at the last (or first) project, or with
+// the cursor anywhere else, the page simply scrolls on to the next section.
 // Phones and tablets: swipe the cylinder sideways.
 // Everywhere: arrow keys, or click a card at the side to bring it forward.
 // "Open the case study" slides up the details of the front project.
@@ -28,30 +28,16 @@ import './Projects.css'
 
 const SLOTS = Math.max(projects.length, 6)
 const STEP = 360 / SLOTS // degrees between two cards
-// big screens pin the section and turn the cylinder with the scroll
+// big screens: the wheel turns the cylinder while the cursor is on it
 // (the same screens as the one-screen layout in styles/screens.css)
 const SCROLL_SWAP = '(min-width: 1025px) and (min-height: 560px)'
 
-// a soft start and a soft stop for each turn
-const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
-
-// scroll progress (0 → 1) to the cylinder's angle: each project holds at the
-// front for a moment, and the turns (eased) happen in between
-function angleForProgress(p) {
-  const last = projects.length - 1
-  if (last <= 0) return 0
-  const hold = 0.2 / last
-  for (let i = 0; i < last; i++) {
-    const end = i / last + hold // this card stops holding
-    const start = (i + 1) / last - hold // the next card starts holding
-    if (p <= end) return -i * STEP
-    if (p < start) return -(i + easeInOut((p - end) / (start - end))) * STEP
-  }
-  return -last * STEP
-}
-
-// the smoothing between the scroll and the turn: soft, no overshoot
+// the turn from one card to the next: soft, no overshoot
 const GLIDE = { stiffness: 90, damping: 22, mass: 1, restDelta: 0.001 }
+
+// after a wheel turn, the wheel rests this long (ms), so one trackpad
+// flick moves just one card and doesn't spill into the page
+const WHEEL_REST = 750
 
 // card width: about 40% of the stage, between 270 and 500 px
 const cardWidthFor = (stageWidth) => Math.max(270, Math.min(500, stageWidth * 0.42))
@@ -188,20 +174,7 @@ export default function Projects() {
     setOpen(false)
   }
 
-  // big screens: scroll to the place where a given card is at the front
-  const scrollToCard = (index) => {
-    const section = sectionRef.current
-    if (!section) return
-    const bar = document.querySelector('.ed-nav')?.offsetHeight ?? 64
-    const travel = section.offsetHeight - (window.innerHeight - bar)
-    const last = Math.max(1, projects.length - 1)
-    window.scrollTo({
-      top: section.offsetTop - bar + (travel * pick(index)) / last,
-      behavior: 'smooth',
-    })
-  }
-
-  const goTo = (index) => (scrollSwap ? scrollToCard(index) : setActive(index))
+  const goTo = (index) => setActive(index)
 
   // switch between scroll swap and swiping when the window changes size
   useEffect(() => {
@@ -211,45 +184,34 @@ export default function Projects() {
     return () => query.removeEventListener('change', onChange)
   }, [])
 
-  // big screens: the scroll through the pinned section turns the cylinder
+  // turn to the front card
   useEffect(() => {
-    if (!scrollSwap) return
-    let frame = 0
-    const update = () => {
-      frame = 0
-      const section = sectionRef.current
-      if (!section) return
-      const bar = document.querySelector('.ed-nav')?.offsetHeight ?? 64
-      const r = section.getBoundingClientRect()
-      const travel = Math.max(1, r.height - (window.innerHeight - bar))
-      const progress = Math.min(1, Math.max(0, (bar - r.top) / travel))
-      const target = angleForProgress(progress)
-      angle.set(target)
-      const front = pick(Math.round(-target / STEP))
-      if (front !== activeRef.current) {
-        activeRef.current = front
-        setActiveRaw(front)
-        setOpen(false)
-      }
-    }
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update)
-    }
-    update()
-    window.addEventListener('scroll', schedule, { passive: true })
-    window.addEventListener('resize', schedule)
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', schedule)
-      window.removeEventListener('resize', schedule)
-    }
-  }, [scrollSwap, angle])
-
-  // phones: turn to the active card
-  useEffect(() => {
-    if (scrollSwap) return
     angle.set(-active * STEP)
-  }, [scrollSwap, active, angle])
+  }, [active, angle])
+
+  // big screens: the wheel turns the cylinder while the cursor is on it
+  useEffect(() => {
+    const stage = stageRef.current
+    if (!scrollSwap || !stage) return
+    let restUntil = 0
+    const onWheel = (event) => {
+      if (Math.abs(event.deltaY) < Math.abs(event.deltaX) || event.ctrlKey) return
+      const now = performance.now()
+      // still turning: keep the rest of this flick on the cylinder
+      if (now < restUntil) {
+        event.preventDefault()
+        return
+      }
+      const next = activeRef.current + (event.deltaY > 0 ? 1 : -1)
+      // past the last (or first) project: let the page scroll on
+      if (next < 0 || next > projects.length - 1 || Math.abs(event.deltaY) < 4) return
+      event.preventDefault()
+      restUntil = now + WHEEL_REST
+      setActive(next)
+    }
+    stage.addEventListener('wheel', onWheel, { passive: false })
+    return () => stage.removeEventListener('wheel', onWheel)
+  }, [scrollSwap])
 
   // card size follows the stage width
   useEffect(() => {
@@ -281,22 +243,8 @@ export default function Projects() {
       ref={sectionRef}
       className={`ed-section ed-projects${scrollSwap ? ' is-scroll-swap' : ''}`}
       aria-labelledby={headingId}
-      // one screen of scrolling per project (used by styles/screens.css)
-      style={{ '--projects': projects.length }}
     >
-      {/* big screens: one marker per project, so scrolling settles
-          with a card squarely at the front (ui/ScrollSettle.jsx) */}
-      {scrollSwap &&
-        projects.map((project, index) => (
-          <span
-            key={project.id}
-            className="ed-projects-snap"
-            style={{ top: `calc((100svh - var(--nav-h)) * ${index})` }}
-            aria-hidden="true"
-          />
-        ))}
-
-      {/* pinned while the section scrolls past (big screens) */}
+      {/* the section's content, centred on one screen (big screens) */}
       <div className="ed-projects-pin">
         <div className="ed-wrap">
           <div className="ed-projects-head">

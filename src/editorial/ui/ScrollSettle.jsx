@@ -1,8 +1,7 @@
 // ScrollSettle – a gentle "settle" instead of hard scroll snapping.
 //
 // When you stop scrolling, and you're already close (within SETTLE px) to
-// the start of a section, or to a project in the Projects scroll swap, the
-// page eases the last bit so it lines up neatly under the menu bar. It
+// the start of a section, the page eases the last bit so it lines up neatly under the menu bar. It
 // never pulls you back from further away, so slow, small scrolls always
 // move the page. Big screens only (same as the one-screen layout); off for
 // people who ask for less motion.
@@ -25,7 +24,7 @@ export default function ScrollSettle() {
       const bar = document.querySelector('.ed-nav')?.offsetHeight ?? 64
       const tops = [0] // the hero
       document
-        .querySelectorAll('#main > section:not(#home), .ed-projects-snap, .ed-footer')
+        .querySelectorAll('#main > section:not(#home), .ed-footer')
         .forEach((el) => tops.push(el.getBoundingClientRect().top + window.scrollY - bar))
       return tops
     }

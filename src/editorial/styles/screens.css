@@ -100,37 +100,22 @@
     font-size: clamp(2rem, min(3.4vw, 5.5svh), 3rem);
   }
 
-  /* ---------- Projects: scroll swap ----------
-     The section is one screen tall per project; its content stays pinned
-     under the menu bar while you scroll through it, and the scroll turns
-     the cylinder (components/Projects/Projects.jsx). */
+  /* ---------- Projects: one screen ----------
+     The cylinder turns with the wheel while the cursor is on it
+     (components/Projects/Projects.jsx); elsewhere the page scrolls on. */
   .ed-projects.is-scroll-swap {
+    position: relative;
     display: block;
-    height: calc((100svh - var(--nav-h)) * var(--projects, 1));
+    height: calc(100svh - var(--nav-h));
     padding-block: 0;
   }
 
   .ed-projects.is-scroll-swap .ed-projects-pin {
-    position: sticky;
-    top: var(--nav-h);
     display: flex;
     flex-direction: column;
     justify-content: center;
-    height: calc(100svh - var(--nav-h));
+    height: 100%;
     padding-block: clamp(28px, 5svh, 56px);
-  }
-
-  .ed-projects.is-scroll-swap {
-    position: relative;
-  }
-
-  /* invisible markers: where each project is at the front (ScrollSettle uses them) */
-  .ed-projects-snap {
-    position: absolute;
-    left: 0;
-    width: 1px;
-    height: 1px;
-    pointer-events: none;
   }
 
   /* the front card sits in the very middle of the screen; the heading
@@ -165,7 +150,7 @@
     translate: 0 -50%;
   }
 
-  /* no drag on big screens: the scroll turns it */
+  /* no drag on big screens: the wheel turns it */
   .ed-projects.is-scroll-swap .ed-cyl-stage {
     cursor: default;
   }
