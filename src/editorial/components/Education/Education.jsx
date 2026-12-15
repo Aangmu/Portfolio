@@ -14,7 +14,7 @@ function mapsLink(stop) {
 // The Learning Chapters – a road through my schooling, oldest first:
 // SEE → +2 → B.Sc. Each stop is a paper card above a dot on the road.
 // The road keeps going after the degree I'm studying now, and a little
-// character keeps walking along that part: the chapter is still being written.
+// comic-strip dog keeps trotting along that part: the chapter is still being written.
 
 export default function Education() {
   // data/education.js lists the newest first; the road reads left to right

@@ -238,21 +238,34 @@
 
 .ed-road-note {
   grid-row: 3;
-  margin-top: 10px;
+  justify-self: center;
+  margin-top: 14px;
+  padding: 4px 12px 5px;
+  font-size: 1.2rem;
+  color: var(--ink, #292929);
   text-align: center;
-  font-size: 1.25rem;
-  color: var(--burgundy);
+  /* a comic caption box: cream paper, ink border, halftone dots */
+  background-color: #fbf0d4;
+  background-image: radial-gradient(rgba(200, 53, 46, 0.22) 0.9px, transparent 1.2px);
+  background-size: 5px 5px;
+  border: 2px solid #1d1a1b;
+  box-shadow: 3px 3px 0 #1d1a1b;
   transform: rotate(-3deg);
 }
 
-/* ---------- the walker ----------
-   She walks along the dashed road, fades out at the end, and starts again. */
+/* ---------- the walker: a little comic-strip dog ----------
+   He trots along the dashed road, fades out at the end, and starts again.
+   The vintage comic look: ink outlines and halftone dots in the drawing
+   (ui/Walker.jsx), plus an off-register print shadow here. */
 .ed-road-walker {
   position: absolute;
-  bottom: 8px; /* feet on the road */
+  bottom: 6px; /* paws on the road */
   left: 0;
-  width: 50px;
-  height: 82px;
+  width: 78px;
+  height: 52px;
+  overflow: visible;
+  /* the slightly misprinted colour layer of an old comic */
+  filter: drop-shadow(2px 2px 0 rgba(200, 53, 46, 0.45));
   animation: ed-walk-across 11s linear infinite;
 }
 
@@ -260,43 +273,66 @@
   0% { left: -8px; opacity: 0; }
   8% { opacity: 1; }
   82% { opacity: 1; }
-  100% { left: calc(100% - 40px); opacity: 0; }
+  100% { left: calc(100% - 60px); opacity: 0; }
 }
 
-/* legs and arms swing around the hip and shoulder (SVG units) */
 .ed-walker-leg,
-.ed-walker-arm {
-  transform-box: view-box;
+.ed-walker-tail,
+.ed-walker-head {
+  transform-box: fill-box;
 }
 
-.ed-walker-leg { transform-origin: 20px 42px; }
-.ed-walker-arm { transform-origin: 21.5px 24px; }
-
-.ed-walker-leg--front,
-.ed-walker-arm--back {
-  animation: ed-swing 0.7s ease-in-out infinite alternate;
+/* legs swing from the hip, in two pairs */
+.ed-walker-leg {
+  transform-origin: 50% 0;
 }
 
-.ed-walker-leg--back,
-.ed-walker-arm--front {
-  animation: ed-swing 0.7s ease-in-out infinite alternate-reverse;
+.ed-walker-leg--a {
+  animation: ed-swing 0.32s ease-in-out infinite alternate;
+}
+
+.ed-walker-leg--b {
+  animation: ed-swing 0.32s ease-in-out infinite alternate-reverse;
+}
+
+/* the tail wags from its root */
+.ed-walker-tail {
+  transform-origin: 100% 80%;
+  animation: ed-wag 0.22s ease-in-out infinite alternate;
+}
+
+/* the head nods a little with each step */
+.ed-walker-head {
+  transform-origin: 30% 90%;
+  animation: ed-nod 0.32s ease-in-out infinite alternate;
 }
 
 .ed-walker-body {
-  animation: ed-bob 0.35s ease-in-out infinite alternate;
+  animation: ed-bob 0.16s ease-in-out infinite alternate;
 }
 
 @keyframes ed-swing {
-  from { transform: rotate(22deg); }
-  to { transform: rotate(-22deg); }
+  from { transform: rotate(24deg); }
+  to { transform: rotate(-24deg); }
+}
+
+@keyframes ed-wag {
+  from { transform: rotate(-12deg); }
+  to { transform: rotate(14deg); }
+}
+
+@keyframes ed-nod {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(3deg); }
 }
 
 @keyframes ed-bob {
   from { transform: translateY(0); }
-  to { transform: translateY(-1.2px); }
+  to { transform: translateY(-1.4px); }
 }
 
-/* less motion: she simply stands at the start of the road */
+
+/* less motion: he simply stands at the start of the road */
 @media (prefers-reduced-motion: reduce) {
   .ed-road-walker {
     left: 12px;
@@ -372,7 +408,7 @@
     right: 6px;
   }
 
-  /* the road ahead turns and runs across, so she can still walk along it */
+  /* the road ahead turns and runs across, so the dog can still walk along it */
   .ed-road-ahead {
     grid-row: auto;
     grid-template-rows: none;
@@ -386,17 +422,18 @@
     top: -28px;
     left: 13px;
     width: 2px;
-    height: 121px;
+    height: 97px;
     background: repeating-linear-gradient(180deg, var(--burgundy) 0 10px, transparent 10px 16px);
   }
 
   .ed-road-track {
     grid-row: 1;
-    margin-top: 86px; /* room for the walker standing on it */
+    margin-top: 62px; /* room for the dog standing on it */
   }
 
   .ed-road-note {
     grid-row: 2;
+    justify-self: end;
     text-align: right;
   }
 }
