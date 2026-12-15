@@ -10,15 +10,6 @@ export const education = [
     location: 'Kathmandu, Nepal',
     dates: 'Nov 2024 – Present',
     stamp: 'In progress',
-    coursework: [
-      'Programming Fundamentals',
-      'Web Development',
-      'Web Applications',
-      'Data Analytics',
-      'Concurrent Programming',
-      'Human-Computer Interaction',
-      'Networking & Security',
-    ],
   },
   {
     level: 'Higher secondary',

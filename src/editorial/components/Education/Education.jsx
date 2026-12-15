@@ -46,16 +46,6 @@ export default function Education({ number }) {
                 <dd>{degree.dates ?? <span className="ed-to-add">to add</span>}</dd>
               </div>
             </dl>
-            {degree.coursework && (
-              <div className="ed-record-course">
-                <p className="ed-label">Relevant coursework</p>
-                <ul>
-                  {degree.coursework.map((course) => (
-                    <li key={course}>{course}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
             {degree.stamp && (
               <span className="ed-record-stamp ed-label" aria-label={degree.stamp}>
                 {degree.stamp}
