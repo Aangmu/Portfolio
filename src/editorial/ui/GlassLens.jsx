@@ -7,6 +7,8 @@
 // - The ripple (an SVG filter used as a backdrop filter) works in Chrome and
 //   Edge; other browsers get a plain frosted-glass blur.
 // - People who ask for less motion get the lens without the droplet stretch.
+// - It fades away near anything matching `avoid` (e.g. the social icons),
+//   so those always stay sharp.
 // - Purely decorative: hidden from screen readers, never catches clicks.
 
 import { useEffect, useRef, useState } from 'react'
@@ -29,7 +31,7 @@ const canRipple = () =>
   typeof navigator !== 'undefined' &&
   Boolean(navigator.userAgentData?.brands?.some((b) => b.brand === 'Chromium'))
 
-export default function GlassLens({ areaRef, size = 200 }) {
+export default function GlassLens({ areaRef, avoid, size = 200 }) {
   const [enabled] = useState(hasMouse)
   const [ripple] = useState(canRipple)
   const [visible, setVisible] = useState(false)
@@ -63,7 +65,18 @@ export default function GlassLens({ areaRef, size = 200 }) {
         event.clientX <= area.right &&
         event.clientY >= area.top &&
         event.clientY <= area.bottom
-      setVisible(inside)
+      // would the glass touch something it should keep away from?
+      const near = [...(avoid ? document.querySelectorAll(avoid) : [])].some((el) => {
+        const r = el.getBoundingClientRect()
+        const reach = size / 2
+        return (
+          event.clientX > r.left - reach &&
+          event.clientX < r.right + reach &&
+          event.clientY > r.top - reach &&
+          event.clientY < r.bottom + reach
+        )
+      })
+      setVisible(inside && !near)
       if (inside) {
         x.set(event.clientX - parent.left - size / 2)
         y.set(event.clientY - parent.top - size / 2)
@@ -79,7 +92,7 @@ export default function GlassLens({ areaRef, size = 200 }) {
       window.removeEventListener('scroll', hide)
       document.removeEventListener('pointerleave', hide)
     }
-  }, [enabled, areaRef, size, x, y])
+  }, [enabled, areaRef, avoid, size, x, y])
 
   if (!enabled) return null
 
