@@ -194,7 +194,7 @@ export default function Projects() {
     <section id="projects" className="ed-section ed-projects" aria-labelledby={headingId}>
       <div className="ed-wrap">
         <div className="ed-projects-head">
-          <SectionHeading id={headingId} aside="two of my favourites">
+          <SectionHeading id={headingId}>
             Things I’ve <em>Built</em>
             <br />& Explored
           </SectionHeading>
