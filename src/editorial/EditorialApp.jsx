@@ -15,6 +15,7 @@ import Experience from './components/Experience/Experience.jsx'
 import Education from './components/Education/Education.jsx'
 import Contact from './components/Contact/Contact.jsx'
 import Footer from './components/Footer/Footer.jsx'
+import LiquidButtons from './ui/LiquidButtons.jsx'
 // last, so its one-screen-per-section rules win over the components' own
 import './styles/screens.css'
 // Apple-style liquid glass over the whole site (delete this line to switch it off)
@@ -37,7 +38,10 @@ const sections = [
   { id: 'contact', nav: 'Contact', Component: Contact },
 ].filter((section) => !section.hidden)
 
-const navItems = [{ id: 'home', label: 'Home' }, ...sections.map((s) => ({ id: s.id, label: s.nav }))]
+const navItems = [
+  { id: 'home', label: 'Home' },
+  ...sections.map((s) => ({ id: s.id, label: s.nav })),
+]
 
 export default function EditorialApp() {
   return (
@@ -54,6 +58,8 @@ export default function EditorialApp() {
         ))}
       </main>
       <Footer />
+      {/* moves the light on the liquid-glass buttons with the mouse */}
+      <LiquidButtons />
     </MotionConfig>
   )
 }
