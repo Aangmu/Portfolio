@@ -1,5 +1,7 @@
 // education.js – "The Learning Chapters". From my résumé.
 // dates: null = "to add". Nothing here is invented (no grades or awards).
+// Each location links to Google Maps, searching for "institution, location"
+// (add mapQuery to search for something else instead).
 
 export const education = [
   {
@@ -7,7 +9,7 @@ export const education = [
     qualification: 'B.Sc. (Hons.) Information Technology',
     institution: 'Lord Buddha Education Foundation',
     note: 'Affiliated with Asia Pacific University (APU)',
-    location: 'Kathmandu, Nepal',
+    location: 'Maitidevi, Kathmandu',
     dates: 'Nov 2024 – Present',
     stamp: 'In progress',
   },

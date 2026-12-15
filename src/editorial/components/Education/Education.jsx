@@ -5,6 +5,12 @@ import { Tape } from '../../ui/Paper.jsx'
 import Walker from '../../ui/Walker.jsx'
 import './Education.css'
 
+// a Google Maps search link for a place (opens the live map)
+function mapsLink(stop) {
+  const query = (stop.mapQuery ?? `${stop.institution}, ${stop.location}`).replace(/\u2060/g, '')
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
+}
+
 // The Learning Chapters – a road through my schooling, oldest first:
 // SEE → +2 → B.Sc. Each stop is a paper card above a dot on the road.
 // The road keeps going after the degree I'm studying now, and a little
@@ -40,7 +46,19 @@ export default function Education() {
                   {stop.fullName && <p className="ed-stop-fullname">{stop.fullName}</p>}
                   <p className="ed-stop-school">{stop.institution}</p>
                   {stop.note && <p className="ed-stop-note">{stop.note}</p>}
-                  <p className="ed-stop-place">{stop.location}</p>
+                  <a
+                    className="ed-stop-place"
+                    href={mapsLink(stop)}
+                    target="_blank"
+                    rel="noreferrer"
+                    title="Open in Google Maps"
+                  >
+                    <span className="ed-stop-pin" aria-hidden="true">
+                      📍
+                    </span>
+                    <span className="ed-stop-place-text">{stop.location}</span>
+                    <span className="sr-only"> (open in Google Maps, new tab)</span>
+                  </a>
                   {current && (
                     <span className="ed-stop-stamp ed-label" aria-label={stop.stamp}>
                       {stop.stamp}

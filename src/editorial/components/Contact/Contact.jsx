@@ -2,11 +2,10 @@ import { useState } from 'react'
 import { profile } from '../../data/profile.js'
 import SectionHeading from '../../ui/SectionHeading.jsx'
 import Reveal from '../../ui/Reveal.jsx'
-import { Star } from '../../ui/Paper.jsx'
 import './Contact.css'
 
 // The closing section, designed like a postcard: a message on the left,
-// my address (email and profiles) on the right, a stamp in the corner.
+// my address (email and profiles) on the right.
 
 function CopyButton({ text }) {
   const [copied, setCopied] = useState(false)
@@ -51,15 +50,6 @@ export default function Contact({ number }) {
 
           {/* address side */}
           <address className="ed-postcard-address">
-            <span className="ed-stamp" aria-hidden="true">
-              <span className="ed-stamp-art">
-                <Star size={22} />
-              </span>
-            </span>
-            <span className="ed-postmark ed-label" aria-hidden="true">
-              Vol. II
-            </span>
-
             <ul className="ed-address-lines">
               <li>
                 <span className="ed-label">Email</span>

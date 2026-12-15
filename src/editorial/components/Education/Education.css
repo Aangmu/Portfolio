@@ -96,10 +96,37 @@
 }
 
 .ed-stop-place {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
   margin-top: auto; /* the place always sits at the bottom of the card */
   padding-top: 10px;
   font-size: var(--t-small);
   color: var(--ink-soft);
+  text-decoration: none;
+}
+
+/* the place is a link to Google Maps */
+.ed-stop-pin {
+  flex-shrink: 0; /* the pin keeps its size when the address wraps */
+}
+
+.ed-stop-place-text {
+  text-decoration: underline dashed rgba(105, 43, 64, 0.45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 0.2s var(--ease);
+}
+
+.ed-stop-place:hover .ed-stop-place-text {
+  color: var(--burgundy);
+  text-decoration-style: solid;
+  text-decoration-color: var(--burgundy);
+}
+
+.ed-stop-place:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 3px;
 }
 
 /* rubber stamp, pressed over the top-right corner of the card */
