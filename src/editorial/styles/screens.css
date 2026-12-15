@@ -1,0 +1,153 @@
+/* ============================================
+   One screen per section (computer screens only)
+   --------------------------------------------
+   On screens at least 1025px wide, every section fills exactly one screen
+   under the menu bar (--nav-h), its content is centred, and scrolling settles on
+   the start of each section. Tall sections are made more compact here.
+   Phones and tablets keep the normal long scroll.
+
+   Imported last (in EditorialApp.jsx) so these rules win.
+   ============================================ */
+
+@media (min-width: 1025px) and (min-height: 560px) {
+  /* scrolling gently settles on each section ("proximity": never traps you) */
+  html {
+    scroll-snap-type: y proximity;
+  }
+
+  .ed-hero,
+  .ed-section,
+  .ed-footer {
+    scroll-snap-align: start;
+  }
+
+  /* each section: one screen tall (minus the menu bar), content centred */
+  .ed-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100svh - var(--nav-h));
+    padding-block: clamp(28px, 5svh, 56px);
+  }
+
+  /* headings scale with the screen height as well as its width */
+  .ed-section .ed-heading {
+    font-size: clamp(2.4rem, min(5vw, 7.5svh), 4.4rem);
+  }
+
+  .ed-section .ed-section-label {
+    margin-bottom: 10px;
+  }
+
+  .ed-section .ed-section-aside {
+    margin-top: 8px;
+  }
+
+  /* ---------- Journey: all five cards in one row above the line ---------- */
+  .ed-journey .ed-journey-head {
+    margin-bottom: clamp(24px, 5svh, 48px);
+  }
+
+  .ed-journey .ed-journey-line {
+    grid-template-rows: 1fr 2px;
+  }
+
+  .ed-journey .ed-journey-step.is-below {
+    grid-row: 1;
+    justify-content: flex-end;
+    padding-top: 0;
+    padding-bottom: 30px;
+  }
+
+  .ed-journey .is-below .ed-journey-dot {
+    top: auto;
+    bottom: -7px;
+  }
+
+  .ed-journey .is-below::after {
+    top: auto;
+    bottom: 4px;
+  }
+
+  /* room under the line for the handwritten notes */
+  .ed-journey .ed-journey-line {
+    margin-bottom: 26px;
+  }
+
+  /* ---------- What I do: tighter grid ---------- */
+  .ed-what .ed-what-grid {
+    grid-auto-rows: minmax(0, auto);
+    gap: 18px;
+    margin-top: clamp(20px, 4svh, 40px);
+  }
+
+  .ed-what .ed-what-item {
+    padding: clamp(16px, 2.6svh, 24px);
+  }
+
+  .ed-what .ed-what-item--2 {
+    margin-top: 16px;
+  }
+
+  .ed-what .ed-what-item--4 {
+    margin-top: 10px;
+  }
+
+  .ed-what .ed-what-title {
+    font-size: clamp(1.4rem, min(2.2vw, 3.6svh), 1.9rem);
+  }
+
+  .ed-what .ed-what-text {
+    margin-top: 6px;
+  }
+
+  .ed-what .ed-what-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .ed-what .ed-what-label {
+    margin-top: 12px;
+  }
+
+  .ed-what .ed-what-item--1 .ed-what-title {
+    font-size: clamp(2rem, min(3.4vw, 5.5svh), 3rem);
+  }
+
+  /* ---------- Projects: one at a time, with ← → ---------- */
+  .ed-projects .ed-project-pager {
+    display: flex;
+  }
+
+  .ed-projects .ed-project-list {
+    margin-top: clamp(20px, 4svh, 40px);
+  }
+
+  .ed-projects .ed-project:not(.is-active) {
+    display: none;
+  }
+
+  /* the collage never taller than about half the screen */
+  .ed-projects .ed-collage {
+    width: min(100%, calc(46svh * 1.25));
+    justify-self: center;
+  }
+
+  .ed-projects .ed-project-overview {
+    margin-top: 12px;
+  }
+
+  /* ---------- Education & Contact: a little tighter ---------- */
+  .ed-education .ed-edu-layout {
+    margin-top: clamp(20px, 4svh, 44px);
+  }
+
+  .ed-education .ed-edu-timeline {
+    margin-top: 12px;
+    gap: 20px;
+  }
+
+  .ed-contact .ed-postcard {
+    margin-top: clamp(20px, 4svh, 44px);
+  }
+}

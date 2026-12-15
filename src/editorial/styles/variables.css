@@ -23,6 +23,8 @@
   --f-mono: 'Courier Prime', 'Courier New', monospace;
 
   /* type scale (fluid: grows with the screen, within limits) */
+  --nav-h: 64px; /* height of the menu bar */
+
   --t-giant: clamp(5.5rem, 17vw, 15rem);
   --t-display: clamp(2.6rem, 6vw, 5rem);
   --t-title: clamp(1.7rem, 3vw, 2.4rem);

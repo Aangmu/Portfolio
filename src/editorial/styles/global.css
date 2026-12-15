@@ -12,7 +12,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 72px; /* room for the sticky menu bar */
+  scroll-padding-top: var(--nav-h); /* room for the sticky menu bar */
 }
 
 body {

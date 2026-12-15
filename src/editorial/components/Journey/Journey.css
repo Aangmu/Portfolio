@@ -26,7 +26,9 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  grid-template-rows: auto 2px auto; /* cards above | the line | cards below */
+  /* cards above | the line | cards below. Two equal 1fr rows: both take the
+     height of the tallest card, so every card ends up the same size. */
+  grid-template-rows: 1fr 2px 1fr;
   column-gap: 22px;
 }
 
@@ -97,6 +99,7 @@
   background-image: var(--grain);
   box-shadow: var(--shadow-paper);
   transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  flex: 1; /* fill the step, so all cards match the tallest */
 }
 
 .ed-journey-step:nth-child(odd) .ed-journey-card { transform: rotate(-1.2deg); }
@@ -162,15 +165,27 @@
     justify-self: start;
   }
 
+  /* one column; grid-auto-rows: 1fr keeps every card the same height here too */
   .ed-journey-line {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: 1fr;
     gap: 36px;
     padding-left: 34px;
   }
 
+  .ed-journey-step:nth-child(n),
+  .ed-journey-step.is-above,
+  .ed-journey-step.is-below {
+    grid-row: auto;
+    grid-column: 1;
+  }
+
   .ed-journey-line::before {
     position: absolute;
+    grid-row: auto; /* so it spans the whole list, not one grid row */
+    grid-column: auto;
     left: 6px;
     top: 6px;
     bottom: 6px;

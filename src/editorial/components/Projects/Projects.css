@@ -268,3 +268,48 @@
     flex-wrap: wrap;
   }
 }
+
+/* ---------- project pager (← 01 / 02 →) ----------
+   Shown only on computer screens; see styles/screens.css */
+.ed-projects-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.ed-project-pager {
+  display: none;
+  align-items: center;
+  gap: 14px;
+  color: var(--burgundy);
+}
+
+.ed-project-pager button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--burgundy);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--burgundy);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.ed-project-pager button:hover:not(:disabled) {
+  background: var(--burgundy);
+  color: var(--ivory);
+}
+
+.ed-project-pager button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.ed-project-pager button:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 3px;
+}

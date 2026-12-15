@@ -15,6 +15,8 @@ import Experience from './components/Experience/Experience.jsx'
 import Education from './components/Education/Education.jsx'
 import Contact from './components/Contact/Contact.jsx'
 import Footer from './components/Footer/Footer.jsx'
+// last, so its one-screen-per-section rules win over the components' own
+import './styles/screens.css'
 import { experience } from './data/experience.js'
 
 // ------------------------------------------------------------------

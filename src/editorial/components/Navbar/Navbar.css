@@ -18,7 +18,8 @@
   gap: 24px;
   max-width: var(--max);
   margin-inline: auto;
-  padding: 14px var(--gutter);
+  height: var(--nav-h); /* fixed, so sections can line up exactly under it */
+  padding: 0 var(--gutter);
 }
 
 .ed-nav-mark {

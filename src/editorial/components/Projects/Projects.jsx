@@ -28,13 +28,17 @@ function Collage({ project }) {
   )
 }
 
-function Project({ project, index }) {
+function Project({ project, index, active }) {
   const [open, setOpen] = useState(false)
   const detailsId = useId()
   const flipped = index % 2 === 1
 
   return (
-    <Reveal as="article" className={`ed-project${flipped ? ' is-flipped' : ''}`} aria-labelledby={`${detailsId}-t`}>
+    <Reveal
+      as="article"
+      className={`ed-project${flipped ? ' is-flipped' : ''}${active ? ' is-active' : ''}`}
+      aria-labelledby={`${detailsId}-t`}
+    >
       <Collage project={project} />
 
       <div className="ed-project-summary">
@@ -122,18 +126,53 @@ function Project({ project, index }) {
   )
 }
 
+// On computer screens the section fits one screen, so the projects show one
+// at a time with ← → buttons. On phones and tablets they're simply listed
+// (the buttons are hidden there, see styles/screens.css).
+function Pager({ active, setActive }) {
+  const last = projects.length - 1
+  return (
+    <div className="ed-project-pager" aria-label="Choose a project">
+      <button
+        type="button"
+        aria-label="Previous project"
+        disabled={active === 0}
+        onClick={() => setActive(active - 1)}
+      >
+        ←
+      </button>
+      <span className="ed-label" aria-live="polite">
+        {String(active + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+      </span>
+      <button
+        type="button"
+        aria-label="Next project"
+        disabled={active === last}
+        onClick={() => setActive(active + 1)}
+      >
+        →
+      </button>
+    </div>
+  )
+}
+
 export default function Projects({ number }) {
+  const [active, setActive] = useState(0)
+
   return (
     <section id="projects" className="ed-section ed-projects" aria-labelledby="projects-title">
       <div className="ed-wrap">
-        <SectionHeading id="projects-title" number={number} label="Projects" aside="two of my favourites">
-          Things I’ve <em>Built</em>
-          <br />& Explored
-        </SectionHeading>
+        <div className="ed-projects-head">
+          <SectionHeading id="projects-title" number={number} label="Projects" aside="two of my favourites">
+            Things I’ve <em>Built</em>
+            <br />& Explored
+          </SectionHeading>
+          {projects.length > 1 && <Pager active={active} setActive={setActive} />}
+        </div>
 
         <div className="ed-project-list">
           {projects.map((project, index) => (
-            <Project key={project.id} project={project} index={index} />
+            <Project key={project.id} project={project} index={index} active={index === active} />
           ))}
         </div>
       </div>
