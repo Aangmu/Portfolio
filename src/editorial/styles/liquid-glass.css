@@ -1,0 +1,331 @@
+/* ============================================
+   Liquid glass – an Apple-style glass layer over the whole site
+   --------------------------------------------
+   Frosted, see-through surfaces with a bright edge, an inner glow and a
+   soft sheen; what's behind them is blurred and its colours lifted.
+
+   Everything here is added on top of the existing design (nothing is
+   removed): the snowfall, the glass lens, the walker, the timelines and
+   the one-screen sections all stay as they are.
+
+   To switch the whole effect off, delete the import of this file in
+   EditorialApp.jsx.
+
+   #main in front of the card selectors makes these rules win over the
+   components' own colours.
+   ============================================ */
+
+:root {
+  /* light glass (on ivory, pink, blush and mauve) */
+  --lg-fill: linear-gradient(145deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.22));
+  --lg-blur: blur(18px) saturate(175%);
+  --lg-edge: rgba(255, 255, 255, 0.72);
+  --lg-glow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.3),
+    inset 0 0 24px rgba(255, 255, 255, 0.22);
+  --lg-shadow:
+    0 14px 36px -14px rgba(105, 43, 64, 0.32),
+    0 2px 6px rgba(105, 43, 64, 0.07);
+
+  /* smoked glass (on the charcoal section, and dark buttons) */
+  --lg-dark-fill: linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.03));
+  --lg-dark-edge: rgba(255, 255, 255, 0.22);
+  --lg-dark-glow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 0 22px rgba(255, 255, 255, 0.05);
+
+  /* the sheen that runs across every pane */
+  --lg-sheen: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0) 70%,
+    rgba(255, 255, 255, 0.18) 100%
+  );
+}
+
+/* ---------- soft colour glows behind the glass ----------
+   Glass needs something to blur, so each section gets a few large,
+   soft colour pools in its background (the hero already has its ribs). */
+#main .ed-journey {
+  background-image:
+    radial-gradient(38% 55% at 12% 78%, rgba(232, 194, 205, 0.85), transparent 72%),
+    radial-gradient(30% 45% at 58% 70%, rgba(183, 157, 168, 0.4), transparent 72%),
+    radial-gradient(32% 50% at 90% 28%, rgba(244, 220, 227, 0.9), transparent 72%),
+    var(--grain);
+}
+
+#main .ed-what {
+  background-image:
+    radial-gradient(40% 55% at 18% 70%, rgba(105, 43, 64, 0.75), transparent 72%),
+    radial-gradient(34% 50% at 82% 40%, rgba(232, 194, 205, 0.22), transparent 72%),
+    radial-gradient(30% 40% at 60% 95%, rgba(137, 148, 135, 0.22), transparent 72%);
+}
+
+#main .ed-skills {
+  background-image:
+    radial-gradient(36% 50% at 70% 30%, rgba(232, 194, 205, 0.95), transparent 72%),
+    radial-gradient(30% 45% at 88% 80%, rgba(105, 43, 64, 0.2), transparent 72%),
+    radial-gradient(30% 40% at 40% 85%, rgba(137, 148, 135, 0.25), transparent 72%),
+    var(--grain);
+}
+
+#main .ed-projects {
+  background-image:
+    radial-gradient(36% 55% at 80% 45%, rgba(232, 194, 205, 0.9), transparent 72%),
+    radial-gradient(28% 45% at 62% 85%, rgba(183, 157, 168, 0.45), transparent 72%),
+    radial-gradient(28% 40% at 10% 20%, rgba(244, 220, 227, 0.7), transparent 72%),
+    var(--grain);
+}
+
+#main .ed-education {
+  background-image:
+    radial-gradient(34% 50% at 25% 60%, rgba(244, 220, 227, 0.55), transparent 72%),
+    radial-gradient(30% 45% at 72% 55%, rgba(105, 43, 64, 0.3), transparent 72%),
+    radial-gradient(28% 40% at 90% 90%, rgba(243, 239, 229, 0.35), transparent 72%),
+    var(--grain);
+}
+
+#main .ed-contact {
+  background-image:
+    radial-gradient(36% 55% at 30% 65%, rgba(105, 43, 64, 0.28), transparent 72%),
+    radial-gradient(34% 50% at 78% 45%, rgba(243, 239, 229, 0.6), transparent 72%),
+    var(--grain);
+}
+
+/* ---------- light glass panes ---------- */
+#main :is(
+    .ed-hero-fact,
+    .ed-journey-card,
+    .ed-note-paper,
+    .ed-project-case,
+    .ed-stop-card,
+    .ed-postcard,
+    .ed-what-item--4
+  ) {
+  position: relative;
+  background: var(--lg-fill);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  border: 1px solid var(--lg-edge);
+  border-radius: 18px;
+  box-shadow: var(--lg-glow), var(--lg-shadow);
+}
+
+/* the alternate Journey cards and skill notes keep a hint of their colour */
+#main .ed-journey-step:nth-child(even) .ed-journey-card,
+#main .ed-note--3 .ed-note-paper {
+  background: linear-gradient(145deg, rgba(244, 220, 227, 0.75), rgba(232, 194, 205, 0.32));
+}
+
+/* the degree I'm studying now: a slightly clearer, brighter pane */
+#main .ed-stop.is-current .ed-stop-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.32));
+  outline-color: rgba(105, 43, 64, 0.18);
+}
+
+/* skill notes: glass is smooth, so no torn edge; the note's own shadow
+   filter would stop the blur from seeing through, so the pane carries it */
+#main .ed-note {
+  filter: none;
+}
+
+#main .ed-note-paper {
+  clip-path: none;
+  border-radius: 16px;
+}
+
+/* the sheen across every pane */
+#main :is(
+    .ed-hero-fact,
+    .ed-journey-card,
+    .ed-note-paper,
+    .ed-project-case,
+    .ed-stop-card,
+    .ed-postcard,
+    .ed-what-item
+  )::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1; /* under the text (each pane is its own layer) */
+  background: var(--lg-sheen);
+  pointer-events: none;
+}
+
+/* ---------- smoked glass in the dark "What I do" section ---------- */
+#main .ed-what-item {
+  background: var(--lg-dark-fill);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid var(--lg-dark-edge);
+  border-radius: 20px;
+  box-shadow: var(--lg-dark-glow), 0 16px 40px -18px rgba(0, 0, 0, 0.6);
+}
+
+/* the first panel stays pink, now as tinted glass */
+#main .ed-what-item--1 {
+  background: linear-gradient(145deg, rgba(232, 194, 205, 0.92), rgba(232, 194, 205, 0.62));
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: var(--lg-glow), 0 16px 40px -18px rgba(0, 0, 0, 0.6);
+}
+
+/* the ivory panel stays light enough to read on the dark background */
+#main .ed-what-item--4 {
+  background: linear-gradient(145deg, rgba(247, 244, 237, 0.94), rgba(243, 239, 229, 0.8));
+  border-radius: 20px;
+}
+
+/* dark panes get a fainter sheen */
+#main .ed-what-item:not(.ed-what-item--1):not(.ed-what-item--4)::after {
+  opacity: 0.35;
+}
+
+/* ---------- glass pills: tags, chips and small labels ---------- */
+#main :is(.ed-project-tech li, .ed-hero-scroll) {
+  background: var(--lg-fill);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid var(--lg-edge);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px -6px rgba(105, 43, 64, 0.3);
+}
+
+#main .ed-project-tech li {
+  padding: 6px 13px;
+}
+
+/* ---------- glass buttons ---------- */
+/* round icon buttons and the project arrows: clear glass, burgundy on hover */
+#main :is(.ed-hero-links a, .ed-project-pager button) {
+  background: var(--lg-fill);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid var(--lg-edge);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2px 4px rgba(105, 43, 64, 0.08),
+    0 6px 16px -8px rgba(105, 43, 64, 0.45);
+}
+
+#main :is(.ed-hero-links a, .ed-project-pager button:not(:disabled)):hover {
+  background: linear-gradient(145deg, rgba(138, 74, 96, 0.95), rgba(105, 43, 64, 0.9));
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* the dark "Open the case study" button: smoked glass with a bright top edge */
+#main .ed-project-toggle {
+  background: linear-gradient(145deg, rgba(61, 56, 58, 0.92), rgba(41, 41, 41, 0.82));
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 10px 24px -12px rgba(41, 41, 41, 0.6);
+}
+
+#main .ed-project-toggle:hover {
+  background: linear-gradient(145deg, rgba(138, 74, 96, 0.95), rgba(105, 43, 64, 0.9));
+}
+
+/* the case number tab sits on the glass like a small pill */
+#main .ed-project-case-no {
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 6px 14px -6px rgba(105, 43, 64, 0.5);
+}
+
+/* the "Copy" button next to my email */
+#main .ed-copy {
+  padding: 0 10px;
+  border: 1px solid var(--lg-edge);
+  border-radius: 999px;
+  background: var(--lg-fill);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* ---------- menu bar ----------
+   Still see-through over the hero; on the other sections it turns into
+   frosted glass (instead of flat ivory). */
+.ed-nav.is-scrolled {
+  background: linear-gradient(180deg, rgba(247, 244, 237, 0.93), rgba(243, 239, 229, 0.8));
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow:
+    inset 0 -1px 0 rgba(255, 255, 255, 0.65),
+    0 10px 28px -16px rgba(105, 43, 64, 0.35);
+}
+
+/* phone "Menu" button and the full-screen menu */
+.ed-nav-toggle,
+.ed-menu-close {
+  background: var(--lg-fill);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+  border-color: var(--lg-edge);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 16px -8px rgba(105, 43, 64, 0.4);
+}
+
+.ed-menu {
+  background: linear-gradient(160deg, rgba(232, 194, 205, 0.7), rgba(244, 220, 227, 0.55));
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+}
+
+/* ---------- footer: "Back to top" as a glass pill ---------- */
+.ed-footer-links a[href='#home'] {
+  padding: 8px 16px;
+  border: 1px solid var(--lg-dark-edge);
+  border-radius: 999px;
+  background: var(--lg-dark-fill);
+  box-shadow: var(--lg-dark-glow);
+}
+
+/* ---------- fallbacks ---------- */
+/* browsers without backdrop blur: make the panes more solid so text stays clear */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #main :is(
+      .ed-hero-fact,
+      .ed-journey-card,
+      .ed-note-paper,
+      .ed-project-case,
+      .ed-stop-card,
+      .ed-postcard,
+      .ed-what-item--4
+    ) {
+    background: rgba(250, 247, 241, 0.94);
+  }
+
+  .ed-nav.is-scrolled {
+    background: rgba(243, 239, 229, 0.94);
+  }
+}
+
+/* people who ask their device for less transparency get solid panes */
+@media (prefers-reduced-transparency: reduce) {
+  #main :is(
+      .ed-hero-fact,
+      .ed-journey-card,
+      .ed-note-paper,
+      .ed-project-case,
+      .ed-stop-card,
+      .ed-postcard,
+      .ed-what-item--4
+    ) {
+    background: var(--paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .ed-nav.is-scrolled {
+    background: var(--ivory);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .ed-menu {
+    background: var(--pink);
+  }
+}

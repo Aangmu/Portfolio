@@ -17,6 +17,8 @@ import Contact from './components/Contact/Contact.jsx'
 import Footer from './components/Footer/Footer.jsx'
 // last, so its one-screen-per-section rules win over the components' own
 import './styles/screens.css'
+// Apple-style liquid glass over the whole site (delete this line to switch it off)
+import './styles/liquid-glass.css'
 import { experience } from './data/experience.js'
 
 // ------------------------------------------------------------------
