@@ -37,6 +37,7 @@ export default function Education() {
                   {current && <Tape className="ed-stop-tape" tone="ivory" />}
                   <p className="ed-label ed-stop-level">{stop.level}</p>
                   <h3 className="ed-stop-title">{stop.qualification}</h3>
+                  {stop.fullName && <p className="ed-stop-fullname">{stop.fullName}</p>}
                   <p className="ed-stop-school">{stop.institution}</p>
                   {stop.note && <p className="ed-stop-note">{stop.note}</p>}
                   <p className="ed-stop-place">{stop.location}</p>

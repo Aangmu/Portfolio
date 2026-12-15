@@ -76,6 +76,12 @@
   font-style: italic;
 }
 
+.ed-stop-fullname {
+  margin-top: 4px;
+  font-size: var(--t-small);
+  color: var(--ink-soft);
+}
+
 .ed-stop-school {
   margin-top: 12px;
   font-family: var(--f-serif);

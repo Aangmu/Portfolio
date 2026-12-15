@@ -15,14 +15,16 @@ export const education = [
     level: 'Higher secondary',
     qualification: '+2',
     institution: 'Xavier International College',
-    location: 'Kathmandu',
-    dates: null,
+    location: 'Kalopul, Kathmandu',
+    dates: '2024',
   },
   {
     level: 'Secondary',
     qualification: 'SEE',
+    fullName: 'Secondary Education Examination',
     institution: 'Shree Melamchi Ghyang Secondary School',
-    location: 'Helambu, Sindhupalchowk',
-    dates: null,
+    // \u2060 (an invisible "word joiner") stops the line breaking inside "Helambu-1"
+    location: 'Melamchi Ghyang, Helambu-\u20601, Sindhupalchowk',
+    dates: '2022',
   },
 ]
