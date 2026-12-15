@@ -27,12 +27,21 @@ export default function Navbar({ items }) {
     return () => observer.disconnect()
   }, [items])
 
-  // the bar gets a paper background once you scroll past the top
+  // the bar stays see-through over the hero, and gets its paper background
+  // only once the hero has scrolled away under it
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    const hero = document.getElementById('home')
+    const onScroll = () => {
+      const barHeight = document.querySelector('.ed-nav')?.offsetHeight ?? 64
+      setScrolled(hero ? hero.getBoundingClientRect().bottom <= barHeight : window.scrollY > 24)
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [])
 
   // phone menu: Esc closes it; focus goes in when it opens and back when it closes
