@@ -123,10 +123,12 @@
     display: none;
   }
 
-  /* the collage never taller than about half the screen */
-  .ed-projects .ed-collage {
-    width: min(100%, calc(46svh * 1.25));
-    justify-self: center;
+  /* an opened case study scrolls inside its card, so the section
+     still fits one screen */
+  .ed-projects .ed-project-details {
+    max-height: min(30svh, 300px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .ed-projects .ed-project-overview {

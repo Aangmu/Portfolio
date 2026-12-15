@@ -4,6 +4,7 @@ import { profile } from '../../data/profile.js'
 import { Star, Tape } from '../../ui/Paper.jsx'
 import Snowfall from '../../ui/Snowfall.jsx'
 import SocialIcon from '../../ui/SocialIcons.jsx'
+import GlassLens from '../../ui/GlassLens.jsx'
 import './Hero.css'
 
 // Section 01 – the opening spread, like the cover of a magazine:
@@ -122,6 +123,9 @@ export default function Hero() {
         <Star className="ed-hero-star ed-hero-star--2" size={16} />
         <Star className="ed-hero-star ed-hero-star--3" size={20} />
       </div>
+
+      {/* a frosted liquid-glass lens that follows the mouse anywhere in the hero */}
+      <GlassLens areaRef={ref} />
 
       {/* soft white snow, in front of the photo but behind the text */}
       <Snowfall className="ed-hero-snow" count={130} sizeMax={3.5} speedMax={2} />

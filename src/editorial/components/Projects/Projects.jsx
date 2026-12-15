@@ -3,44 +3,23 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { projects } from '../../data/projects.js'
 import SectionHeading from '../../ui/SectionHeading.jsx'
 import Reveal from '../../ui/Reveal.jsx'
-import { EmptyFrame, Star, Tape } from '../../ui/Paper.jsx'
 import './Projects.css'
 
-// Section 05 – each project is a small editorial case study: a collage of
-// screenshots on layered paper, the essentials beside it, and the full case
-// study that unfolds in place when you open it.
+// Section 05 – each project is a small editorial case study: what it is on
+// the left, and a "case file" card on the right with the tools I used and
+// the full case study, which unfolds inside the card when you open it.
 
-function Collage({ project }) {
-  // up to two screenshots; empty slots show clean "to add" frames
-  const shots = [project.images[0], project.images[1]]
-  return (
-    <div className="ed-collage" aria-hidden={project.images.length === 0 ? 'true' : undefined}>
-      <span className="ed-collage-sheet" />
-      {shots.map((shot, i) => (
-        <figure key={i} className={`ed-collage-frame ed-collage-frame--${i + 1}`}>
-          {i === 0 && <Tape className="ed-collage-tape" tone="ivory" />}
-          {shot ? <img src={shot.src} alt={shot.alt} loading="lazy" /> : <EmptyFrame />}
-        </figure>
-      ))}
-      <span className="ed-collage-label ed-label">Case No. {project.number}</span>
-      <Star className="ed-collage-star" size={20} />
-    </div>
-  )
-}
-
-function Project({ project, index, active }) {
+function Project({ project, active }) {
   const [open, setOpen] = useState(false)
   const detailsId = useId()
-  const flipped = index % 2 === 1
 
   return (
     <Reveal
       as="article"
-      className={`ed-project${flipped ? ' is-flipped' : ''}${active ? ' is-active' : ''}`}
+      className={`ed-project${active ? ' is-active' : ''}`}
       aria-labelledby={`${detailsId}-t`}
     >
-      <Collage project={project} />
-
+      {/* left: what it is */}
       <div className="ed-project-summary">
         <p className="ed-label ed-project-category">
           {project.number} — {project.category}
@@ -49,13 +28,21 @@ function Project({ project, index, active }) {
           {project.title}
         </h3>
         <p className="ed-project-overview">{project.overview}</p>
-        <ul className="ed-project-tech" aria-label="Technologies">
+      </div>
+
+      {/* right: the case file */}
+      <div className="ed-project-case">
+        <span className="ed-label ed-project-case-no">Case No. {project.number}</span>
+
+        <p className="ed-label ed-project-case-heading">Tools</p>
+        <ul className="ed-project-tech" aria-label="Tools">
           {project.tech.map((t) => (
             <li key={t} className="ed-label">
               {t}
             </li>
           ))}
         </ul>
+
         <button
           type="button"
           className="ed-project-toggle"
@@ -66,62 +53,62 @@ function Project({ project, index, active }) {
           {open ? 'Close the case study' : 'Open the case study'}
           <span aria-hidden="true">{open ? '−' : '+'}</span>
         </button>
-      </div>
 
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            id={detailsId}
-            className="ed-project-details"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
-          >
-            <dl className="ed-project-sheet">
-              <div>
-                <dt className="ed-label">Objective</dt>
-                <dd>{project.objective}</dd>
-              </div>
-              <div>
-                <dt className="ed-label">My contribution</dt>
-                <dd>{project.contribution}</dd>
-              </div>
-              <div>
-                <dt className="ed-label">What I built</dt>
-                <dd>
-                  <ul className="ed-project-built">
-                    {project.built.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-              <div>
-                <dt className="ed-label">Outcome</dt>
-                <dd>{project.outcome}</dd>
-              </div>
-              <div className="ed-project-links">
-                <dt className="ed-label">Links</dt>
-                <dd>
-                  {project.github ? (
-                    <a href={project.github} target="_blank" rel="noreferrer">
-                      GitHub ↗<span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  ) : (
-                    <span className="ed-to-add">GitHub · to add</span>
-                  )}
-                  {project.demo && (
-                    <a href={project.demo} target="_blank" rel="noreferrer">
-                      Live demo ↗<span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  )}
-                </dd>
-              </div>
-            </dl>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        <AnimatePresence initial={false}>
+          {open && (
+            <motion.div
+              id={detailsId}
+              className="ed-project-details"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
+            >
+              <dl className="ed-project-sheet">
+                <div>
+                  <dt className="ed-label">Objective</dt>
+                  <dd>{project.objective}</dd>
+                </div>
+                <div>
+                  <dt className="ed-label">My contribution</dt>
+                  <dd>{project.contribution}</dd>
+                </div>
+                <div>
+                  <dt className="ed-label">What I built</dt>
+                  <dd>
+                    <ul className="ed-project-built">
+                      {project.built.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="ed-label">Outcome</dt>
+                  <dd>{project.outcome}</dd>
+                </div>
+                <div className="ed-project-links">
+                  <dt className="ed-label">Links</dt>
+                  <dd>
+                    {project.github ? (
+                      <a href={project.github} target="_blank" rel="noreferrer">
+                        GitHub ↗<span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    ) : (
+                      <span className="ed-to-add">GitHub · to add</span>
+                    )}
+                    {project.demo && (
+                      <a href={project.demo} target="_blank" rel="noreferrer">
+                        Live demo ↗<span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    )}
+                  </dd>
+                </div>
+              </dl>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </Reveal>
   )
 }
@@ -163,7 +150,12 @@ export default function Projects({ number }) {
     <section id="projects" className="ed-section ed-projects" aria-labelledby="projects-title">
       <div className="ed-wrap">
         <div className="ed-projects-head">
-          <SectionHeading id="projects-title" number={number} label="Projects" aside="two of my favourites">
+          <SectionHeading
+            id="projects-title"
+            number={number}
+            label="Projects"
+            aside="two of my favourites"
+          >
             Things I’ve <em>Built</em>
             <br />& Explored
           </SectionHeading>
@@ -172,7 +164,7 @@ export default function Projects({ number }) {
 
         <div className="ed-project-list">
           {projects.map((project, index) => (
-            <Project key={project.id} project={project} index={index} active={index === active} />
+            <Project key={project.id} project={project} active={index === active} />
           ))}
         </div>
       </div>
