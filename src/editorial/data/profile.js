@@ -20,8 +20,13 @@ const allLinks = [
     handle: '_aangmu_',
     url: 'https://www.instagram.com/_aangmu_/',
   },
-  // to add: your Facebook profile link, e.g. 'https://www.facebook.com/your.name'
-  { label: 'Facebook', icon: 'facebook', handle: 'to add', url: null },
+  {
+    label: 'Facebook',
+    icon: 'facebook',
+    handle: 'padma.angmu',
+    url: 'https://www.facebook.com/padma.angmu',
+  },
+  { label: 'Pinterest', icon: 'pinterest', handle: 'my pins', url: 'https://pin.it/62cIh8qvz' },
 ]
 
 export const profile = {

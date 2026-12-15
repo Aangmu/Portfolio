@@ -122,3 +122,10 @@
     gap: 4px;
   }
 }
+
+/* short laptop screens: the list is a little tighter so the card fits on one screen */
+@media (min-width: 1025px) and (max-height: 700px) {
+  .ed-address-lines li {
+    padding: 11px 0;
+  }
+}

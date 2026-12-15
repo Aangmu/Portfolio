@@ -248,6 +248,25 @@
   height: 19px;
 }
 
+/* big screens: the side column is narrow, so the six icons sit a touch
+   closer and smaller to stay on one line */
+@media (min-width: 1025px) {
+  .ed-hero-links {
+    flex-wrap: nowrap;
+    gap: 7px;
+  }
+
+  .ed-hero-links a {
+    width: 42px;
+    height: 42px;
+  }
+
+  .ed-hero-links svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
 /* ---------- stars ---------- */
 .ed-hero-star {
   position: absolute;
