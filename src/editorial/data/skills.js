@@ -11,7 +11,7 @@ export const skillGroups = [
   {
     id: 'testing',
     title: 'Testing',
-    skills: [], // to add
+    skills: ['Playwright'],
   },
   {
     id: 'design',

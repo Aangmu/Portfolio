@@ -64,7 +64,9 @@ function SkillNote({ group, index }) {
           <span className="ed-label ed-note-number">{String(index + 1).padStart(2, '0')}</span>
           <span className="ed-note-title">{group.title}</span>
           <span className="ed-note-meta ed-label">
-            {isEmpty ? 'to add' : `${group.skills.length} things`}
+            {isEmpty
+              ? 'to add'
+              : `${group.skills.length} ${group.skills.length === 1 ? 'thing' : 'things'}`}
             <span className="ed-note-sign" aria-hidden="true">
               {open ? '−' : '+'}
             </span>
