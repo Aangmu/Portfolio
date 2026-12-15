@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { profile } from '../../data/profile.js'
 import { Star, Tape } from '../../ui/Paper.jsx'
 import Snowfall from '../../ui/Snowfall.jsx'
+import SocialIcon from '../../ui/SocialIcons.jsx'
 import './Hero.css'
 
 // Section 01 – the opening spread, like the cover of a magazine:
@@ -42,7 +43,13 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.1, delay: 0.2, ease }}
         >
-          <img src={profile.portrait} alt={profile.portraitAlt} width="691" height="900" fetchPriority="high" />
+          <img
+            src={profile.portrait}
+            alt={profile.portraitAlt}
+            width="691"
+            height="900"
+            fetchPriority="high"
+          />
           <figcaption className="ed-hand ed-hero-hi" aria-hidden="true">
             hi, that’s me!
           </figcaption>
@@ -83,17 +90,29 @@ export default function Hero() {
             ))}
           </ul>
 
+          {/* round icon buttons; the name is read out and shown on hover */}
           <ul className="ed-hero-links" aria-label="Find me online">
             {profile.links.map((link) => (
               <li key={link.label}>
-                <a href={link.url} target="_blank" rel="noreferrer">
-                  {link.label} <span aria-hidden="true">↗</span>
-                  <span className="sr-only">(opens in a new tab)</span>
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  title={link.label}
+                  aria-label={`${link.label} (opens in a new tab)`}
+                >
+                  <SocialIcon name={link.icon} />
                 </a>
               </li>
             ))}
             <li>
-              <a href={`mailto:${profile.email}`}>Email</a>
+              <a
+                href={`mailto:${profile.email}`}
+                title="Email"
+                aria-label={`Email ${profile.email}`}
+              >
+                <SocialIcon name="email" />
+              </a>
             </li>
           </ul>
         </motion.div>

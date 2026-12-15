@@ -3,6 +3,27 @@
 
 import cutout from '../../assets/photos/padma-cutout.webp'
 
+// Where to find me online. handle: the short version shown in Contact.
+// icon: which logo to show (see ui/SocialIcons.jsx).
+// A link with url: null is hidden until a real link is added.
+const allLinks = [
+  {
+    label: 'LinkedIn',
+    icon: 'linkedin',
+    handle: 'padma-aangmu-lama',
+    url: 'https://www.linkedin.com/in/padma-aangmu-lama-6b2766347',
+  },
+  { label: 'GitHub', icon: 'github', handle: 'Aangmu', url: 'https://github.com/Aangmu' },
+  {
+    label: 'Instagram',
+    icon: 'instagram',
+    handle: '_aangmu_',
+    url: 'https://www.instagram.com/_aangmu_/',
+  },
+  // to add: your Facebook profile link, e.g. 'https://www.facebook.com/your.name'
+  { label: 'Facebook', icon: 'facebook', handle: 'to add', url: null },
+]
+
 export const profile = {
   firstName: 'Padma',
   lastName: 'Aangmu Lama',
@@ -21,13 +42,5 @@ export const profile = {
   portraitAlt: 'Padma Aangmu Lama, sitting with her hands together, in a brown wool jacket',
 
   email: 'padmaaangmu@gmail.com',
-  links: [
-    // handle: the short version shown on the page
-    {
-      label: 'LinkedIn',
-      handle: 'padma-aangmu-lama',
-      url: 'https://www.linkedin.com/in/padma-aangmu-lama-6b2766347',
-    },
-    { label: 'GitHub', handle: 'Aangmu', url: 'https://github.com/Aangmu' },
-  ],
+  links: allLinks.filter((link) => link.url),
 }
