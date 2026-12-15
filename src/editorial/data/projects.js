@@ -3,7 +3,7 @@
 //   images – screenshots. Empty = clean "screenshot to add" frames.
 //            To add: put files in src/assets/projects/, import them here,
 //            and list them as { src: myImage, alt: 'what it shows' }.
-//   github / demo – links. github null = "to add"; demo null = hidden.
+//   github / demo – links. null = hidden (the case study shows a GitHub icon when set).
 
 export const projects = [
   {
@@ -23,7 +23,7 @@ export const projects = [
     tech: ['Java', 'Multithreading', 'Semaphores'],
     outcome: 'A deadlock-free simulation that reports performance figures at the end.',
     images: [],
-    github: null,
+    github: 'https://github.com/Aangmu/Smart-Laundry-Facility-Simulation',
     demo: null,
   },
   {
@@ -35,7 +35,11 @@ export const projects = [
       'An R project that reads a set of retail transactions for trends, repeating patterns and records that don’t fit.',
     objective: 'Find out what the transaction data is really saying.',
     contribution: 'Solo project: I prepared, analysed and charted the data.',
-    built: ['Cleaned the raw transaction data', 'Explored trends and patterns', 'Flagged unusual records'],
+    built: [
+      'Cleaned the raw transaction data',
+      'Explored trends and patterns',
+      'Flagged unusual records',
+    ],
     tech: ['R', 'Data cleaning', 'Visualisation'],
     outcome: 'Charts and clear takeaways to support decision-making.',
     images: [],

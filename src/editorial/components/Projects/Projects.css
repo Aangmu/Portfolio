@@ -56,6 +56,7 @@
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
+  will-change: transform;
 }
 
 /* ---------- a card on the cylinder ---------- */
@@ -79,9 +80,7 @@
     inset 0 0 30px rgba(255, 255, 255, 0.35),
     0 24px 50px -22px rgba(105, 43, 64, 0.45);
   backface-visibility: hidden;
-  transition:
-    opacity 0.5s var(--ease),
-    filter 0.5s var(--ease);
+  will-change: transform, opacity;
 }
 
 /* the sheen across the card */
@@ -100,15 +99,10 @@
   pointer-events: none;
 }
 
-/* the cards to the side are a little faded; click one to turn to it */
+/* the cards to the side fade as they turn away (Projects.jsx sets the
+   opacity as the cylinder turns); click one to turn to it */
 .ed-cyl-card:not(.is-front) {
-  opacity: 0.55;
-  filter: saturate(0.8);
   cursor: pointer;
-}
-
-.ed-cyl-card:not(.is-front):hover {
-  opacity: 0.8;
 }
 
 .ed-cyl-card .ed-project-title {
@@ -288,5 +282,52 @@
   .ed-project-links,
   .ed-project-links dd {
     flex-wrap: wrap;
+  }
+}
+
+/* the round GitHub icon in the case study: liquid glass, burgundy on hover */
+.ed-project-links dd {
+  align-items: center;
+}
+
+.ed-project-gh {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--burgundy);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.45));
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 1),
+    inset 0 -10px 14px -10px rgba(105, 43, 64, 0.12),
+    0 8px 18px -8px rgba(105, 43, 64, 0.45);
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+
+.ed-project-gh:hover {
+  transform: translateY(-2px) scale(1.06);
+  background: linear-gradient(180deg, rgba(150, 82, 106, 0.95), rgba(105, 43, 64, 0.9));
+  color: var(--ivory);
+}
+
+.ed-project-gh:active {
+  transform: scale(0.94);
+}
+
+.ed-project-gh:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-project-gh,
+  .ed-project-gh:hover,
+  .ed-project-gh:active {
+    transform: none;
   }
 }

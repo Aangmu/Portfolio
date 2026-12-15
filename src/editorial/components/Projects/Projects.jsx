@@ -1,7 +1,15 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from 'framer-motion'
 import { projects } from '../../data/projects.js'
 import SectionHeading from '../../ui/SectionHeading.jsx'
+import SocialIcon from '../../ui/SocialIcons.jsx'
 import './Projects.css'
 
 // Section 05 – the projects sit around a turning glass cylinder.
@@ -24,31 +32,42 @@ const STEP = 360 / SLOTS // degrees between two cards
 // (the same screens as the one-screen layout in styles/screens.css)
 const SCROLL_SWAP = '(min-width: 1025px) and (min-height: 560px)'
 
+// a soft start and a soft stop for each turn
+const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+
 // scroll progress (0 → 1) to the cylinder's angle: each project holds at the
-// front for a while, and the turns happen in between
+// front for a moment, and the turns (eased) happen in between
 function angleForProgress(p) {
   const last = projects.length - 1
   if (last <= 0) return 0
-  const hold = 0.3 / last
+  const hold = 0.2 / last
   for (let i = 0; i < last; i++) {
     const end = i / last + hold // this card stops holding
     const start = (i + 1) / last - hold // the next card starts holding
     if (p <= end) return -i * STEP
-    if (p < start) return -(i + (p - end) / (start - end)) * STEP
+    if (p < start) return -(i + easeInOut((p - end) / (start - end))) * STEP
   }
   return -last * STEP
 }
+
+// the smoothing between the scroll and the turn: soft, no overshoot
+const GLIDE = { stiffness: 90, damping: 22, mass: 1, restDelta: 0.001 }
 
 // card width: about 40% of the stage, between 270 and 500 px
 const cardWidthFor = (stageWidth) => Math.max(270, Math.min(500, stageWidth * 0.42))
 
 // one card on the cylinder
-function Card({ project, index, active, open, onOpen, onPick }) {
+function Card({ project, index, active, open, turn, onOpen, onPick }) {
   const front = index === active
+  // fades smoothly as it turns away from the front (1 at the front, 0.5 a full step away)
+  const opacity = useTransform(
+    turn,
+    (a) => 1 - Math.min(Math.abs(a + index * STEP) / STEP, 1) * 0.5,
+  )
   return (
-    <article
+    <motion.article
       className={`ed-cyl-card${front ? ' is-front' : ''}`}
-      style={{ transform: `rotateY(${index * STEP}deg) translateZ(var(--cyl-r))` }}
+      style={{ transform: `rotateY(${index * STEP}deg) translateZ(var(--cyl-r))`, opacity }}
       aria-hidden={!front}
       onClick={front ? undefined : () => onPick(index)}
     >
@@ -80,7 +99,7 @@ function Card({ project, index, active, open, onOpen, onPick }) {
         {front && open ? 'Close the case study' : 'Open the case study'}
         <span aria-hidden="true">{front && open ? '−' : '+'}</span>
       </button>
-    </article>
+    </motion.article>
   )
 }
 
@@ -110,23 +129,30 @@ function CaseStudy({ project }) {
         <dt className="ed-label">Outcome</dt>
         <dd>{project.outcome}</dd>
       </div>
-      <div className="ed-project-links">
-        <dt className="ed-label">Links</dt>
-        <dd>
-          {project.github ? (
-            <a href={project.github} target="_blank" rel="noreferrer">
-              GitHub ↗<span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          ) : (
-            <span className="ed-to-add">GitHub · to add</span>
-          )}
-          {project.demo && (
-            <a href={project.demo} target="_blank" rel="noreferrer">
-              Live demo ↗<span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          )}
-        </dd>
-      </div>
+      {(project.github || project.demo) && (
+        <div className="ed-project-links">
+          <dt className="ed-label">Links</dt>
+          <dd>
+            {project.github && (
+              <a
+                className="ed-project-gh"
+                href={project.github}
+                target="_blank"
+                rel="noreferrer"
+                title="View the code on GitHub"
+                aria-label={`${project.title} on GitHub (opens in a new tab)`}
+              >
+                <SocialIcon name="github" size={20} />
+              </a>
+            )}
+            {project.demo && (
+              <a href={project.demo} target="_blank" rel="noreferrer">
+                Live demo ↗<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
+          </dd>
+        </div>
+      )}
     </dl>
   )
 }
@@ -147,7 +173,7 @@ export default function Projects() {
   // the cylinder's angle (degrees): follows the scroll on big screens,
   // a spring (or the finger, while dragging) on phones
   const angle = useMotionValue(0)
-  const shownAngle = useSpring(angle, { stiffness: 140, damping: 24, mass: 0.8 })
+  const shownAngle = useSpring(angle, GLIDE)
   const dragStart = useRef(0)
 
   const pick = (index) => Math.max(0, Math.min(projects.length - 1, index))
@@ -320,6 +346,7 @@ export default function Projects() {
                     index={index}
                     active={active}
                     open={open}
+                    turn={reduceMotion ? angle : shownAngle}
                     onOpen={() => setOpen((value) => !value)}
                     onPick={goTo}
                   />
