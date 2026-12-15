@@ -14,7 +14,7 @@
 .ed-nav-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end; /* links (or the phone menu button) on the right */
   gap: 24px;
   max-width: var(--max);
   margin-inline: auto;
@@ -22,13 +22,6 @@
   padding: 0 var(--gutter);
 }
 
-.ed-nav-mark {
-  font-family: var(--f-script);
-  font-size: 2rem;
-  line-height: 1;
-  color: var(--burgundy);
-  text-decoration: none;
-}
 
 .ed-nav-links {
   display: flex;

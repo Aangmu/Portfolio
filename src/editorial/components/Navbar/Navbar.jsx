@@ -61,10 +61,6 @@ export default function Navbar({ items }) {
   return (
     <header className={`ed-nav${scrolled ? ' is-scrolled' : ''}`}>
       <nav className="ed-nav-inner" aria-label="Main">
-        <a href="#home" className="ed-nav-mark" aria-label="Padma Aangmu Lama, back to top">
-          Padma
-        </a>
-
         <ul className="ed-nav-links">
           {items.map((item) => (
             <li key={item.id}>
