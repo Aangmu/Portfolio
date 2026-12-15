@@ -134,13 +134,8 @@
   }
 
   /* ---------- Education & Contact: a little tighter ---------- */
-  .ed-education .ed-edu-layout {
-    margin-top: clamp(20px, 4svh, 44px);
-  }
-
-  .ed-education .ed-edu-timeline {
-    margin-top: 12px;
-    gap: 20px;
+  .ed-education .ed-road {
+    margin-top: clamp(24px, 5svh, 56px);
   }
 
   .ed-contact .ed-postcard {

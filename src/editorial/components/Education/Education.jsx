@@ -2,74 +2,72 @@ import { education } from '../../data/education.js'
 import SectionHeading from '../../ui/SectionHeading.jsx'
 import Reveal from '../../ui/Reveal.jsx'
 import { Tape } from '../../ui/Paper.jsx'
+import Walker from '../../ui/Walker.jsx'
 import './Education.css'
 
-// The Learning Chapters – academic records laid on a mauve desk:
-// the degree I'm studying as a large document, earlier schooling as
-// smaller records beside it, joined by a slim timeline.
+// The Learning Chapters – a road through my schooling, oldest first:
+// SEE → +2 → B.Sc. Each stop is a paper card above a dot on the road.
+// The road keeps going after the degree I'm studying now, and a little
+// character keeps walking along that part: the chapter is still being written.
 
-export default function Education({ number }) {
-  const [degree, ...earlier] = education
+export default function Education() {
+  // data/education.js lists the newest first; the road reads left to right
+  const stops = [...education].reverse()
 
   return (
     <section id="education" className="ed-section ed-education" aria-labelledby="education-title">
       <div className="ed-wrap">
-        <SectionHeading id="education-title" number={number} label="Education">
+        <SectionHeading id="education-title">
           The Learning
           <br />
           <em>Chapters</em>
         </SectionHeading>
 
-        <div className="ed-edu-layout">
-          {/* the main record */}
-          <Reveal as="article" className="ed-record ed-record--main">
-            <Tape className="ed-record-tape" tone="ivory" />
-            <p className="ed-label ed-record-level">{degree.level}</p>
-            <h3 className="ed-record-title">{degree.qualification}</h3>
-            <dl className="ed-record-fields">
-              <div>
-                <dt className="ed-label">Institution</dt>
-                <dd>{degree.institution}</dd>
-              </div>
-              {degree.note && (
-                <div>
-                  <dt className="ed-label">Affiliation</dt>
-                  <dd>{degree.note.replace('Affiliated with ', '')}</dd>
-                </div>
-              )}
-              <div>
-                <dt className="ed-label">Location</dt>
-                <dd>{degree.location}</dd>
-              </div>
-              <div>
-                <dt className="ed-label">Duration</dt>
-                <dd>{degree.dates ?? <span className="ed-to-add">to add</span>}</dd>
-              </div>
-            </dl>
-            {degree.stamp && (
-              <span className="ed-record-stamp ed-label" aria-label={degree.stamp}>
-                {degree.stamp}
-              </span>
-            )}
-          </Reveal>
+        <ol className="ed-road">
+          {stops.map((stop, index) => {
+            const current = Boolean(stop.stamp)
+            return (
+              <Reveal
+                as="li"
+                key={stop.qualification}
+                className={`ed-stop${current ? ' is-current' : ''}`}
+                delay={index * 0.12}
+              >
+                <article className="ed-stop-card">
+                  {current && <Tape className="ed-stop-tape" tone="ivory" />}
+                  <p className="ed-label ed-stop-level">{stop.level}</p>
+                  <h3 className="ed-stop-title">{stop.qualification}</h3>
+                  <p className="ed-stop-school">{stop.institution}</p>
+                  {stop.note && <p className="ed-stop-note">{stop.note}</p>}
+                  <p className="ed-stop-place">{stop.location}</p>
+                  {current && (
+                    <span className="ed-stop-stamp ed-label" aria-label={stop.stamp}>
+                      {stop.stamp}
+                    </span>
+                  )}
+                </article>
 
-          {/* earlier schooling, on a slim timeline */}
-          <ol className="ed-edu-timeline">
-            {earlier.map((school, index) => (
-              <Reveal as="li" key={school.qualification} className="ed-record ed-record--small" delay={0.1 + index * 0.1}>
-                <p className="ed-label ed-record-level">
-                  {school.level}
-                  <span className="ed-record-date">
-                    {school.dates ?? <span className="ed-to-add">year to add</span>}
-                  </span>
+                {/* the dot on the road, and the dates under it */}
+                <span className="ed-stop-mark" aria-hidden="true">
+                  <span className="ed-stop-dot" />
+                </span>
+                <p className="ed-label ed-stop-date">
+                  {stop.dates ?? <span className="ed-to-add">year to add</span>}
                 </p>
-                <h3 className="ed-record-title ed-record-title--small">{school.qualification}</h3>
-                <p className="ed-record-school">{school.institution}</p>
-                <p className="ed-record-place">{school.location}</p>
               </Reveal>
-            ))}
-          </ol>
-        </div>
+            )
+          })}
+
+          {/* the road ahead: still walking */}
+          <li className="ed-road-ahead" aria-label="Still studying">
+            <div className="ed-road-track">
+              <Walker className="ed-road-walker" />
+            </div>
+            <p className="ed-hand ed-road-note" aria-hidden="true">
+              still walking →
+            </p>
+          </li>
+        </ol>
       </div>
     </section>
   )

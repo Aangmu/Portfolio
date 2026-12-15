@@ -1,5 +1,5 @@
 /* ============================================
-   The Learning Chapters – academic records
+   The Learning Chapters – a road through my schooling
    ============================================ */
 .ed-education {
   background: var(--mauve);
@@ -10,182 +10,360 @@
   color: var(--burgundy);
 }
 
-.ed-edu-layout {
+/* ---------- the road ----------
+   Three stops and the road ahead. Every stop spans three rows of the road
+   (card | dot | date) through a subgrid, so the cards are all the same
+   height and the dots all sit on one straight line. */
+.ed-road {
+  --road-gap: 24px;
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap: 48px;
-  align-items: start;
-  margin-top: 64px;
+  /* the degree I'm studying now gets the widest column */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr) minmax(150px, 0.8fr);
+  grid-template-rows: 1fr auto auto;
+  column-gap: var(--road-gap);
+  margin-top: 48px;
 }
 
-.ed-record {
+.ed-stop,
+.ed-road-ahead {
+  display: grid;
+  grid-row: 1 / 4;
+  grid-template-rows: subgrid;
+}
+
+/* ---------- the cards ---------- */
+.ed-stop-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px 24px;
+  margin-bottom: 26px;
   background: var(--paper);
   background-image: var(--grain);
   box-shadow: var(--shadow-paper);
 }
 
-/* ---------- the degree ---------- */
-.ed-record--main {
-  padding: 48px 44px 40px;
-  border: 1px solid rgba(105, 43, 64, 0.25);
-  outline: 1px solid rgba(105, 43, 64, 0.15);
+.ed-stop:nth-child(1) .ed-stop-card { transform: rotate(-1deg); }
+.ed-stop:nth-child(2) .ed-stop-card { transform: rotate(0.8deg); }
+
+/* the degree I'm studying now stands out a little */
+.ed-stop.is-current .ed-stop-card {
+  box-shadow: var(--shadow-lift);
+  outline: 1px solid rgba(105, 43, 64, 0.25);
   outline-offset: -10px;
-  transform: rotate(-0.8deg);
 }
 
-.ed-record-tape {
-  top: -13px;
+.ed-stop-tape {
+  top: -12px;
   left: 50%;
   translate: -50% 0;
-  rotate: -3deg;
+  rotate: -2deg;
 }
 
-.ed-record-level {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
+.ed-stop-level {
   color: var(--burgundy);
 }
 
-.ed-record-title {
+.ed-stop-title {
   margin-top: 12px;
   font-family: var(--f-serif);
-  font-style: italic;
   font-weight: 500;
-  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
   line-height: 1.05;
 }
 
-.ed-record-fields {
-  margin-top: 26px;
+.is-current .ed-stop-title {
+  font-style: italic;
 }
 
-.ed-record-fields > div {
-  display: grid;
-  grid-template-columns: 130px 1fr;
-  align-items: baseline;
-  gap: 12px;
-  padding: 10px 0;
-  border-top: 1px solid rgba(41, 41, 41, 0.1);
-}
-
-.ed-record-fields dt {
-  color: #5f6b5d;
-}
-
-.ed-record-fields dd {
-  font-family: var(--f-serif);
-  font-size: 1.2rem;
-  line-height: 1.3;
-}
-
-/* rubber stamp in the corner */
-.ed-record-stamp {
-  position: absolute;
-  top: 26px;
-  right: 22px;
-  padding: 6px 12px;
-  border: 2px solid rgba(105, 43, 64, 0.75);
-  color: var(--burgundy);
-  transform: rotate(8deg);
-  letter-spacing: 0.2em;
-}
-
-/* ---------- earlier schooling ---------- */
-.ed-edu-timeline {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-  padding-left: 30px;
-  margin-top: 40px;
-}
-
-.ed-edu-timeline::before {
-  content: '';
-  position: absolute;
-  left: 6px;
-  top: 10px;
-  bottom: 10px;
-  width: 1px;
-  background: var(--burgundy);
-  opacity: 0.5;
-}
-
-.ed-record--small {
-  padding: 26px 26px 24px;
-}
-
-.ed-record--small::before {
-  content: '';
-  position: absolute;
-  left: -29px;
-  top: 30px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--burgundy);
-  box-shadow: 0 0 0 4px var(--mauve);
-}
-
-.ed-record--small:nth-child(1) { transform: rotate(1.2deg); }
-.ed-record--small:nth-child(2) { transform: rotate(-1deg); margin-left: 24px; }
-
-.ed-record-date {
-  color: var(--charcoal);
-  text-transform: none;
-  letter-spacing: 0;
-}
-
-.ed-record-title--small {
-  font-style: normal;
-  font-size: 2rem;
-  font-variant-numeric: lining-nums;
-}
-
-.ed-record-school {
-  margin-top: 6px;
+.ed-stop-school {
+  margin-top: 12px;
   font-family: var(--f-serif);
   font-size: 1.15rem;
   line-height: 1.3;
 }
 
-.ed-record-place {
-  margin-top: 2px;
+.ed-stop-note {
+  margin-top: 4px;
   font-size: var(--t-small);
   color: var(--ink-soft);
 }
 
-@media (max-width: 900px) {
-  .ed-edu-layout {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    margin-top: 44px;
-  }
+.ed-stop-place {
+  margin-top: auto; /* the place always sits at the bottom of the card */
+  padding-top: 10px;
+  font-size: var(--t-small);
+  color: var(--ink-soft);
+}
 
-  .ed-record--main {
-    padding: 44px 24px 30px;
-  }
+/* rubber stamp, pressed over the top-right corner of the card */
+.ed-stop-stamp {
+  position: absolute;
+  top: -14px;
+  right: -12px;
+  padding: 5px 10px;
+  border: 2px solid rgba(105, 43, 64, 0.75);
+  background: var(--paper);
+  color: var(--burgundy);
+  transform: rotate(8deg);
+  letter-spacing: 0.16em;
+}
 
-  .ed-record-fields > div {
-    grid-template-columns: 110px 1fr;
-  }
+/* ---------- dots and line ----------
+   Each stop draws the road across its own width: the left half (::before)
+   and the right half (::after, stretched over the gap to the next stop).
+   The first stop has no left half; after the current stop the road is dashed. */
+.ed-stop-mark {
+  position: relative;
+  display: block;
+  height: 16px;
+}
 
-  .ed-record--small:nth-child(2) {
-    margin-left: 0;
+.ed-stop-mark::before,
+.ed-stop-mark::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  height: 2px;
+  background: var(--burgundy);
+}
+
+.ed-stop-mark::before {
+  left: 0;
+  right: 50%;
+}
+
+.ed-stop-mark::after {
+  left: 50%;
+  right: calc(var(--road-gap) * -1);
+}
+
+.ed-stop:first-child .ed-stop-mark::before {
+  display: none;
+}
+
+.ed-stop.is-current .ed-stop-mark::after {
+  background: repeating-linear-gradient(90deg, var(--burgundy) 0 10px, transparent 10px 16px);
+}
+
+.ed-stop-dot {
+  position: absolute;
+  top: 1px;
+  left: 50%;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--burgundy);
+  box-shadow: 0 0 0 4px var(--mauve);
+}
+
+/* the current stop's dot gently pulses */
+.is-current .ed-stop-dot::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 2px solid var(--burgundy);
+  border-radius: 50%;
+  animation: ed-stop-pulse 2.4s ease-out infinite;
+}
+
+@keyframes ed-stop-pulse {
+  from { transform: scale(0.7); opacity: 0.9; }
+  to { transform: scale(1.8); opacity: 0; }
+}
+
+.ed-stop-date {
+  margin-top: 14px;
+  text-align: center;
+  color: var(--charcoal);
+}
+
+/* ---------- the road ahead, with the walker ---------- */
+.ed-road-ahead {
+  position: relative;
+}
+
+.ed-road-track {
+  grid-row: 2;
+  position: relative;
+  height: 16px;
+}
+
+/* dashed road, fading out at the end */
+.ed-road-track::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--burgundy) 0 10px, transparent 10px 16px);
+  mask-image: linear-gradient(90deg, #000 60%, transparent);
+}
+
+.ed-road-note {
+  grid-row: 3;
+  margin-top: 10px;
+  text-align: center;
+  font-size: 1.25rem;
+  color: var(--burgundy);
+  transform: rotate(-3deg);
+}
+
+/* ---------- the walker ----------
+   She walks along the dashed road, fades out at the end, and starts again. */
+.ed-road-walker {
+  position: absolute;
+  bottom: 8px; /* feet on the road */
+  left: 0;
+  width: 50px;
+  height: 82px;
+  animation: ed-walk-across 11s linear infinite;
+}
+
+@keyframes ed-walk-across {
+  0% { left: -8px; opacity: 0; }
+  8% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { left: calc(100% - 40px); opacity: 0; }
+}
+
+/* legs and arms swing around the hip and shoulder (SVG units) */
+.ed-walker-leg,
+.ed-walker-arm {
+  transform-box: view-box;
+}
+
+.ed-walker-leg { transform-origin: 20px 42px; }
+.ed-walker-arm { transform-origin: 21.5px 24px; }
+
+.ed-walker-leg--front,
+.ed-walker-arm--back {
+  animation: ed-swing 0.7s ease-in-out infinite alternate;
+}
+
+.ed-walker-leg--back,
+.ed-walker-arm--front {
+  animation: ed-swing 0.7s ease-in-out infinite alternate-reverse;
+}
+
+.ed-walker-body {
+  animation: ed-bob 0.35s ease-in-out infinite alternate;
+}
+
+@keyframes ed-swing {
+  from { transform: rotate(22deg); }
+  to { transform: rotate(-22deg); }
+}
+
+@keyframes ed-bob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-1.2px); }
+}
+
+/* less motion: she simply stands at the start of the road */
+@media (prefers-reduced-motion: reduce) {
+  .ed-road-walker {
+    left: 12px;
+    opacity: 1;
   }
 }
 
-@media (max-width: 520px) {
-  .ed-record-fields > div {
-    grid-template-columns: 1fr;
-    gap: 2px;
+/* ---------- tablet & phone: one column, the road runs downwards ---------- */
+@media (max-width: 900px) {
+  .ed-road {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    row-gap: 0;
+    margin-top: 36px;
   }
 
-  .ed-record-stamp {
+  .ed-stop {
+    grid-row: auto;
+    grid-template-rows: none;
+    grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: 14px;
+  }
+
+  .ed-stop-card {
+    grid-column: 2;
+    grid-row: 1;
+    margin-bottom: 6px;
+  }
+
+  .ed-stop-date {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0 0 28px;
+    text-align: left;
+  }
+
+  /* the road becomes a vertical line on the left */
+  .ed-stop-mark {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    height: auto;
+  }
+
+  .ed-stop-mark::before,
+  .ed-stop-mark::after {
     top: auto;
-    bottom: -14px;
-    right: 14px;
+    left: 13px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .ed-stop-mark::before {
+    top: 0;
+    bottom: calc(100% - 30px);
+  }
+
+  .ed-stop-mark::after {
+    top: 30px;
+    bottom: 0;
+  }
+
+  .ed-stop.is-current .ed-stop-mark::after {
+    background: repeating-linear-gradient(180deg, var(--burgundy) 0 10px, transparent 10px 16px);
+  }
+
+  .ed-stop-dot {
+    top: 23px;
+  }
+
+  /* keep the stamp inside the screen edge */
+  .ed-stop-stamp {
+    right: 6px;
+  }
+
+  /* the road ahead turns and runs across, so she can still walk along it */
+  .ed-road-ahead {
+    grid-row: auto;
+    grid-template-rows: none;
+    padding-left: 13px; /* the road starts right under the dashed line */
+  }
+
+  /* the dashed line comes down from the degree and turns the corner */
+  .ed-road-ahead::before {
+    content: '';
+    position: absolute;
+    top: -28px;
+    left: 13px;
+    width: 2px;
+    height: 121px;
+    background: repeating-linear-gradient(180deg, var(--burgundy) 0 10px, transparent 10px 16px);
+  }
+
+  .ed-road-track {
+    grid-row: 1;
+    margin-top: 86px; /* room for the walker standing on it */
+  }
+
+  .ed-road-note {
+    grid-row: 2;
+    text-align: right;
   }
 }
