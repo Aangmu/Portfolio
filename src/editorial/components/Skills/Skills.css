@@ -13,9 +13,9 @@
   align-items: start;
 }
 
+/* the heading sits level with the middle of the notes */
 .ed-skills-heading {
-  position: sticky;
-  top: 110px;
+  align-self: center;
 }
 
 /* the board: three columns, notes sit at different heights */
