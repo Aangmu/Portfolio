@@ -1,32 +1,11 @@
-import { useState } from 'react'
 import { profile } from '../../data/profile.js'
 import SectionHeading from '../../ui/SectionHeading.jsx'
 import Reveal from '../../ui/Reveal.jsx'
+import SocialIcon from '../../ui/SocialIcons.jsx'
 import './Contact.css'
 
 // The closing section, designed like a postcard: a message on the left,
-// my address (email and profiles) on the right.
-
-function CopyButton({ text }) {
-  const [copied, setCopied] = useState(false)
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(text)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    } catch {
-      // copying isn't allowed here; the address is still on screen
-    }
-  }
-  return (
-    <button type="button" className="ed-copy ed-label" onClick={copy}>
-      {copied ? 'Copied ✓' : 'Copy'}
-      <span className="sr-only" aria-live="polite">
-        {copied ? 'Email address copied' : ''}
-      </span>
-    </button>
-  )
-}
+// my email and profiles as round icons on the right, three above three.
 
 export default function Contact({ number }) {
   return (
@@ -40,7 +19,8 @@ export default function Contact({ number }) {
           {/* message side */}
           <div className="ed-postcard-message">
             <p className="ed-postcard-text">
-              Have an idea, an opportunity or something interesting to work on? I’d love to hear from you.
+              Have an idea, an opportunity or something interesting to work on? I’d love to hear
+              from you.
             </p>
             <p className="ed-hand ed-postcard-sign">Until the next chapter.</p>
             <p className="ed-postcard-name" aria-hidden="true">
@@ -50,23 +30,27 @@ export default function Contact({ number }) {
 
           {/* address side */}
           <address className="ed-postcard-address">
-            <ul className="ed-address-lines">
+            <ul className="ed-address-icons">
               <li>
-                <span className="ed-label">Email</span>
-                <span className="ed-address-value">
-                  <a href={`mailto:${profile.email}`}>{profile.email}</a>
-                  <CopyButton text={profile.email} />
-                </span>
+                <a
+                  href={`mailto:${profile.email}`}
+                  title="Email"
+                  aria-label={`Email ${profile.email}`}
+                >
+                  <SocialIcon name="email" size={24} />
+                </a>
               </li>
               {profile.links.map((link) => (
                 <li key={link.label}>
-                  <span className="ed-label">{link.label}</span>
-                  <span className="ed-address-value">
-                    <a href={link.url} target="_blank" rel="noreferrer">
-                      {link.handle} <span aria-hidden="true">↗</span>
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  </span>
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    title={link.label}
+                    aria-label={`${link.label} (opens in a new tab)`}
+                  >
+                    <SocialIcon name={link.icon} size={24} />
+                  </a>
                 </li>
               ))}
             </ul>

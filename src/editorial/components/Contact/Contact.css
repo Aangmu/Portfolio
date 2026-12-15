@@ -54,44 +54,55 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: center; /* the address lines sit in the middle of the card */
+  justify-content: center; /* the icons sit in the middle of the card */
   padding: 48px 44px;
   font-style: normal;
 }
 
-.ed-address-lines li {
+/* the icons: three above, three below, in the middle of the card */
+.ed-address-icons {
   display: grid;
-  grid-template-columns: 90px 1fr;
-  align-items: baseline;
-  gap: 12px;
-  padding: 14px 0;
-  border-bottom: 1px solid rgba(41, 41, 41, 0.2);
+  grid-template-columns: repeat(3, 64px);
+  gap: 26px 34px;
+  justify-content: center;
 }
 
-.ed-address-lines .ed-label {
+.ed-address-icons a {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
   color: var(--burgundy);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.75), rgba(255, 240, 245, 0.45));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 8px 18px -10px rgba(105, 43, 64, 0.5);
+  transition:
+    background 0.3s var(--ease),
+    color 0.3s var(--ease),
+    transform 0.3s var(--ease);
 }
 
-.ed-address-value {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 14px;
+.ed-address-icons a:hover {
+  color: var(--ivory);
+  background: linear-gradient(145deg, rgba(138, 74, 96, 0.95), rgba(105, 43, 64, 0.9));
+  transform: translateY(-3px);
 }
 
-.ed-address-value a {
-  font-family: var(--f-serif);
-  font-size: 1.2rem;
-  text-decoration: none;
-  overflow-wrap: anywhere;
+.ed-address-icons a:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 4px;
 }
 
-.ed-address-value a:hover {
-  color: var(--burgundy);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (prefers-reduced-motion: reduce) {
+  .ed-address-icons a:hover {
+    transform: none;
+  }
 }
 
+/* small buttons elsewhere (the case study's Close button) */
 .ed-copy {
   min-height: 32px;
   color: #5f6b5d;
@@ -115,17 +126,5 @@
 
   .ed-postcard-address {
     padding: 32px 26px 36px;
-  }
-
-  .ed-address-lines li {
-    grid-template-columns: 1fr;
-    gap: 4px;
-  }
-}
-
-/* short laptop screens: the list is a little tighter so the card fits on one screen */
-@media (min-width: 1025px) and (max-height: 700px) {
-  .ed-address-lines li {
-    padding: 11px 0;
   }
 }
