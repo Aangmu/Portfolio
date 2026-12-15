@@ -85,20 +85,37 @@ function Card({ project, index, active, open, turn, onOpen, onPick }) {
         ))}
       </ul>
 
-      <button
-        type="button"
-        className="ed-project-toggle"
-        tabIndex={front ? 0 : -1}
-        aria-expanded={front && open}
-        aria-controls="ed-case-study"
-        onClick={(event) => {
-          event.stopPropagation()
-          onOpen()
-        }}
-      >
-        {front && open ? 'Close the case study' : 'Open the case study'}
-        <span aria-hidden="true">{front && open ? '−' : '+'}</span>
-      </button>
+      {/* the case-study button, with the GitHub icon next to it */}
+      <div className="ed-cyl-actions">
+        <button
+          type="button"
+          className="ed-project-toggle"
+          tabIndex={front ? 0 : -1}
+          aria-expanded={front && open}
+          aria-controls="ed-case-study"
+          onClick={(event) => {
+            event.stopPropagation()
+            onOpen()
+          }}
+        >
+          {front && open ? 'Close the case study' : 'Open the case study'}
+          <span aria-hidden="true">{front && open ? '−' : '+'}</span>
+        </button>
+        {project.github && (
+          <a
+            className="ed-project-gh"
+            href={project.github}
+            target="_blank"
+            rel="noreferrer"
+            tabIndex={front ? 0 : -1}
+            title="View the code on GitHub"
+            aria-label={`${project.title} on GitHub (opens in a new tab)`}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <SocialIcon name="github" size={20} />
+          </a>
+        )}
+      </div>
     </motion.article>
   )
 }
@@ -129,27 +146,13 @@ function CaseStudy({ project }) {
         <dt className="ed-label">Outcome</dt>
         <dd>{project.outcome}</dd>
       </div>
-      {(project.github || project.demo) && (
+      {project.demo && (
         <div className="ed-project-links">
           <dt className="ed-label">Links</dt>
           <dd>
-            {project.github && (
-              <a
-                className="ed-project-gh"
-                href={project.github}
-                target="_blank"
-                rel="noreferrer"
-                title="View the code on GitHub"
-                aria-label={`${project.title} on GitHub (opens in a new tab)`}
-              >
-                <SocialIcon name="github" size={20} />
-              </a>
-            )}
-            {project.demo && (
-              <a href={project.demo} target="_blank" rel="noreferrer">
-                Live demo ↗<span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            )}
+            <a href={project.demo} target="_blank" rel="noreferrer">
+              Live demo ↗<span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </dd>
         </div>
       )}
