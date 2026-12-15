@@ -2,25 +2,15 @@
    One screen per section (computer screens only)
    --------------------------------------------
    On screens at least 1025px wide, every section fills exactly one screen
-   under the menu bar (--nav-h), its content is centred, and scrolling settles on
-   the start of each section. Tall sections are made more compact here.
+   under the menu bar (--nav-h) and its content is centred. Tall sections
+   are made more compact here. (When you stop scrolling close to a section,
+   ui/ScrollSettle.jsx eases it into place.)
    Phones and tablets keep the normal long scroll.
 
    Imported last (in EditorialApp.jsx) so these rules win.
    ============================================ */
 
 @media (min-width: 1025px) and (min-height: 560px) {
-  /* scrolling gently settles on each section ("proximity": never traps you) */
-  html {
-    scroll-snap-type: y proximity;
-  }
-
-  .ed-hero,
-  .ed-section,
-  .ed-footer {
-    scroll-snap-align: start;
-  }
-
   /* each section: one screen tall (minus the menu bar), content centred */
   .ed-section {
     display: flex;
@@ -108,6 +98,44 @@
 
   .ed-what .ed-what-item--1 .ed-what-title {
     font-size: clamp(2rem, min(3.4vw, 5.5svh), 3rem);
+  }
+
+  /* ---------- Projects: scroll swap ----------
+     The section is one screen tall per project; its content stays pinned
+     under the menu bar while you scroll through it, and the scroll turns
+     the cylinder (components/Projects/Projects.jsx). */
+  .ed-projects.is-scroll-swap {
+    display: block;
+    height: calc((100svh - var(--nav-h)) * var(--projects, 1));
+    padding-block: 0;
+  }
+
+  .ed-projects.is-scroll-swap .ed-projects-pin {
+    position: sticky;
+    top: var(--nav-h);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: calc(100svh - var(--nav-h));
+    padding-block: clamp(28px, 5svh, 56px);
+  }
+
+  .ed-projects.is-scroll-swap {
+    position: relative;
+  }
+
+  /* invisible markers: where each project is at the front (ScrollSettle uses them) */
+  .ed-projects-snap {
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+
+  /* no drag on big screens: the scroll turns it */
+  .ed-projects.is-scroll-swap .ed-cyl-stage {
+    cursor: default;
   }
 
   /* ---------- Projects: the cylinder ---------- */

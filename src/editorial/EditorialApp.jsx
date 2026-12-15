@@ -16,6 +16,7 @@ import Education from './components/Education/Education.jsx'
 import Contact from './components/Contact/Contact.jsx'
 import Footer from './components/Footer/Footer.jsx'
 import LiquidButtons from './ui/LiquidButtons.jsx'
+import ScrollSettle from './ui/ScrollSettle.jsx'
 // last, so its one-screen-per-section rules win over the components' own
 import './styles/screens.css'
 // Apple-style liquid glass over the whole site (delete this line to switch it off)
@@ -60,6 +61,8 @@ export default function EditorialApp() {
       <Footer />
       {/* moves the light on the liquid-glass buttons with the mouse */}
       <LiquidButtons />
+      {/* eases the page into place when you stop close to a section */}
+      <ScrollSettle />
     </MotionConfig>
   )
 }

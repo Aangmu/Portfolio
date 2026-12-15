@@ -1,14 +1,18 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 import { projects } from '../../data/projects.js'
 import SectionHeading from '../../ui/SectionHeading.jsx'
 import './Projects.css'
 
-// Section 05 – the projects sit around a slowly turning glass cylinder.
+// Section 05 – the projects sit around a turning glass cylinder.
 // The one at the front faces you; the next ones curve away to the sides.
-// Turn it by dragging / swiping, with the ← → buttons, the arrow keys,
-// or by clicking a card on the side. "Open the case study" unfolds the
-// details of the front project underneath.
+//
+// Computers: scroll swap. The section pins in place while you scroll, and
+// the scroll turns the cylinder from one project to the next (each one
+// pauses at the front for a moment); then the page carries on.
+// Phones and tablets: swipe the cylinder sideways.
+// Everywhere: arrow keys, or click a card at the side to bring it forward.
+// "Open the case study" slides up the details of the front project.
 //
 // The cylinder always has room for at least 6 cards, so with only a few
 // projects they sit next to each other on one side; add more in
@@ -16,37 +20,27 @@ import './Projects.css'
 
 const SLOTS = Math.max(projects.length, 6)
 const STEP = 360 / SLOTS // degrees between two cards
-const TURN = { type: 'spring', stiffness: 120, damping: 20, mass: 0.9 }
+// big screens pin the section and turn the cylinder with the scroll
+// (the same screens as the one-screen layout in styles/screens.css)
+const SCROLL_SWAP = '(min-width: 1025px) and (min-height: 560px)'
+
+// scroll progress (0 → 1) to the cylinder's angle: each project holds at the
+// front for a while, and the turns happen in between
+function angleForProgress(p) {
+  const last = projects.length - 1
+  if (last <= 0) return 0
+  const hold = 0.3 / last
+  for (let i = 0; i < last; i++) {
+    const end = i / last + hold // this card stops holding
+    const start = (i + 1) / last - hold // the next card starts holding
+    if (p <= end) return -i * STEP
+    if (p < start) return -(i + (p - end) / (start - end)) * STEP
+  }
+  return -last * STEP
+}
 
 // card width: about 40% of the stage, between 270 and 500 px
 const cardWidthFor = (stageWidth) => Math.max(270, Math.min(500, stageWidth * 0.42))
-
-function Pager({ active, setActive }) {
-  const last = projects.length - 1
-  return (
-    <div className="ed-project-pager" aria-label="Choose a project">
-      <button
-        type="button"
-        aria-label="Previous project"
-        disabled={active === 0}
-        onClick={() => setActive(active - 1)}
-      >
-        ←
-      </button>
-      <span className="ed-label" aria-live="polite">
-        {String(active + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
-      </span>
-      <button
-        type="button"
-        aria-label="Next project"
-        disabled={active === last}
-        onClick={() => setActive(active + 1)}
-      >
-        →
-      </button>
-    </div>
-  )
-}
 
 // one card on the cylinder
 function Card({ project, index, active, open, onOpen, onPick }) {
@@ -145,26 +139,88 @@ export default function Projects() {
   const reduceMotion = useReducedMotion()
   const headingId = useId()
 
-  // the cylinder's angle (degrees); turned by a spring, or straight by dragging
+  const sectionRef = useRef(null)
+  const [scrollSwap, setScrollSwap] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(SCROLL_SWAP).matches,
+  )
+
+  // the cylinder's angle (degrees): follows the scroll on big screens,
+  // a spring (or the finger, while dragging) on phones
   const angle = useMotionValue(0)
+  const shownAngle = useSpring(angle, { stiffness: 140, damping: 24, mass: 0.8 })
   const dragStart = useRef(0)
 
+  const pick = (index) => Math.max(0, Math.min(projects.length - 1, index))
+  const activeRef = useRef(0) // the front card, for the scroll handler
+
   const setActive = (index) => {
-    const next = Math.max(0, Math.min(projects.length - 1, index))
-    setActiveRaw(next)
+    activeRef.current = pick(index)
+    setActiveRaw(pick(index))
     setOpen(false)
   }
 
-  // turn to the active card
+  // big screens: scroll to the place where a given card is at the front
+  const scrollToCard = (index) => {
+    const section = sectionRef.current
+    if (!section) return
+    const bar = document.querySelector('.ed-nav')?.offsetHeight ?? 64
+    const travel = section.offsetHeight - (window.innerHeight - bar)
+    const last = Math.max(1, projects.length - 1)
+    window.scrollTo({
+      top: section.offsetTop - bar + (travel * pick(index)) / last,
+      behavior: 'smooth',
+    })
+  }
+
+  const goTo = (index) => (scrollSwap ? scrollToCard(index) : setActive(index))
+
+  // switch between scroll swap and swiping when the window changes size
   useEffect(() => {
-    const target = -active * STEP
-    if (reduceMotion) {
+    const query = window.matchMedia(SCROLL_SWAP)
+    const onChange = () => setScrollSwap(query.matches)
+    query.addEventListener('change', onChange)
+    return () => query.removeEventListener('change', onChange)
+  }, [])
+
+  // big screens: the scroll through the pinned section turns the cylinder
+  useEffect(() => {
+    if (!scrollSwap) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const section = sectionRef.current
+      if (!section) return
+      const bar = document.querySelector('.ed-nav')?.offsetHeight ?? 64
+      const r = section.getBoundingClientRect()
+      const travel = Math.max(1, r.height - (window.innerHeight - bar))
+      const progress = Math.min(1, Math.max(0, (bar - r.top) / travel))
+      const target = angleForProgress(progress)
       angle.set(target)
-      return
+      const front = pick(Math.round(-target / STEP))
+      if (front !== activeRef.current) {
+        activeRef.current = front
+        setActiveRaw(front)
+        setOpen(false)
+      }
     }
-    const controls = animate(angle, target, TURN)
-    return () => controls.stop()
-  }, [active, angle, reduceMotion])
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+    }
+  }, [scrollSwap, angle])
+
+  // phones: turn to the active card
+  useEffect(() => {
+    if (scrollSwap) return
+    angle.set(-active * STEP)
+  }, [scrollSwap, active, angle])
 
   // card size follows the stage width
   useEffect(() => {
@@ -183,84 +239,120 @@ export default function Projects() {
   const onKeyDown = (event) => {
     if (event.key === 'ArrowRight') {
       event.preventDefault()
-      setActive(active + 1)
+      goTo(active + 1)
     } else if (event.key === 'ArrowLeft') {
       event.preventDefault()
-      setActive(active - 1)
+      goTo(active - 1)
     }
   }
 
   return (
-    <section id="projects" className="ed-section ed-projects" aria-labelledby={headingId}>
-      <div className="ed-wrap">
-        <div className="ed-projects-head">
-          <SectionHeading id={headingId}>
-            Things I’ve <em>Built</em>
-            <br />& Explored
-          </SectionHeading>
-          {projects.length > 1 && <Pager active={active} setActive={setActive} />}
-        </div>
+    <section
+      id="projects"
+      ref={sectionRef}
+      className={`ed-section ed-projects${scrollSwap ? ' is-scroll-swap' : ''}`}
+      aria-labelledby={headingId}
+      // one screen of scrolling per project (used by styles/screens.css)
+      style={{ '--projects': projects.length }}
+    >
+      {/* big screens: one marker per project, so scrolling settles
+          with a card squarely at the front (ui/ScrollSettle.jsx) */}
+      {scrollSwap &&
+        projects.map((project, index) => (
+          <span
+            key={project.id}
+            className="ed-projects-snap"
+            style={{ top: `calc((100svh - var(--nav-h)) * ${index})` }}
+            aria-hidden="true"
+          />
+        ))}
 
-        {/* the cylinder, with the case study sliding up over it */}
-        <div className="ed-cyl-wrap">
-          <motion.div
-            ref={stageRef}
-            className="ed-cyl-stage"
-            role="group"
-            aria-roledescription="carousel"
-            aria-label="Projects – use the arrow keys to turn"
-            tabIndex={0}
-            onKeyDown={onKeyDown}
-            style={{ '--card-w': `${cardWidth}px`, '--cyl-r': `${radius}px` }}
-            onPanStart={() => {
-              dragStart.current = angle.get()
-            }}
-            onPan={(_, info) => {
-              // one card width of dragging turns the cylinder by one step
-              angle.set(dragStart.current + (info.offset.x / cardWidth) * STEP)
-            }}
-            onPanEnd={() => setActive(Math.round(-angle.get() / STEP))}
-          >
-            <motion.div className="ed-cyl" style={{ rotateY: angle, z: -radius }}>
-              {projects.map((project, index) => (
-                <Card
-                  key={project.id}
-                  project={project}
-                  index={index}
-                  active={active}
-                  open={open}
-                  onOpen={() => setOpen((value) => !value)}
-                  onPick={setActive}
-                />
-              ))}
-            </motion.div>
-          </motion.div>
+      {/* pinned while the section scrolls past (big screens) */}
+      <div className="ed-projects-pin">
+        <div className="ed-wrap">
+          <div className="ed-projects-head">
+            <SectionHeading id={headingId}>
+              Things I’ve <em>Built</em>
+              <br />& Explored
+            </SectionHeading>
+          </div>
+          <p className="sr-only" aria-live="polite">
+            Project {active + 1} of {projects.length}: {projects[active].title}
+          </p>
 
-          {/* the case study of the front project */}
-          <AnimatePresence initial={false} mode="wait">
-            {open && (
+          {/* the cylinder, with the case study sliding up over it */}
+          <div className="ed-cyl-wrap">
+            <motion.div
+              ref={stageRef}
+              className="ed-cyl-stage"
+              role="group"
+              aria-roledescription="carousel"
+              aria-label="Projects – use the arrow keys to turn"
+              tabIndex={0}
+              onKeyDown={onKeyDown}
+              style={{ '--card-w': `${cardWidth}px`, '--cyl-r': `${radius}px` }}
+              // phones: swipe sideways to turn
+              onPanStart={
+                scrollSwap
+                  ? undefined
+                  : () => {
+                      dragStart.current = angle.get()
+                    }
+              }
+              onPan={
+                scrollSwap
+                  ? undefined
+                  : (_, info) => {
+                      // one card width of dragging turns the cylinder by one step
+                      angle.set(dragStart.current + (info.offset.x / cardWidth) * STEP)
+                    }
+              }
+              onPanEnd={scrollSwap ? undefined : () => setActive(Math.round(-angle.get() / STEP))}
+            >
               <motion.div
-                key={projects[active].id}
-                id="ed-case-study"
-                className="ed-project-details"
-                role="region"
-                aria-label={`Case study: ${projects[active].title}`}
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 40 }}
-                transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
+                className="ed-cyl"
+                style={{ rotateY: reduceMotion ? angle : shownAngle, z: -radius }}
               >
-                <button
-                  type="button"
-                  className="ed-label ed-copy ed-project-close"
-                  onClick={() => setOpen(false)}
-                >
-                  Close ✕
-                </button>
-                <CaseStudy project={projects[active]} />
+                {projects.map((project, index) => (
+                  <Card
+                    key={project.id}
+                    project={project}
+                    index={index}
+                    active={active}
+                    open={open}
+                    onOpen={() => setOpen((value) => !value)}
+                    onPick={goTo}
+                  />
+                ))}
               </motion.div>
-            )}
-          </AnimatePresence>
+            </motion.div>
+
+            {/* the case study of the front project */}
+            <AnimatePresence initial={false} mode="wait">
+              {open && (
+                <motion.div
+                  key={projects[active].id}
+                  id="ed-case-study"
+                  className="ed-project-details"
+                  role="region"
+                  aria-label={`Case study: ${projects[active].title}`}
+                  initial={{ opacity: 0, y: 40 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 40 }}
+                  transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
+                >
+                  <button
+                    type="button"
+                    className="ed-label ed-copy ed-project-close"
+                    onClick={() => setOpen(false)}
+                  >
+                    Close ✕
+                  </button>
+                  <CaseStudy project={projects[active]} />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
       </div>
     </section>
