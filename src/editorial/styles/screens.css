@@ -133,6 +133,38 @@
     pointer-events: none;
   }
 
+  /* the front card sits in the very middle of the screen; the heading
+     moves to the top-left corner so it doesn't push the cylinder down */
+  .ed-projects.is-scroll-swap .ed-projects-pin .ed-wrap {
+    position: relative;
+    height: 100%;
+  }
+
+  .ed-projects.is-scroll-swap .ed-projects-head {
+    position: absolute;
+    top: 0;
+    left: var(--gutter);
+    z-index: 2;
+  }
+
+  .ed-projects.is-scroll-swap .ed-cyl-wrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .ed-projects.is-scroll-swap .ed-cyl-stage {
+    flex: 1;
+    margin-top: 0;
+  }
+
+  /* each card's middle on the middle line of the stage */
+  .ed-projects.is-scroll-swap .ed-cyl-card {
+    top: 50%;
+    translate: 0 -50%;
+  }
+
   /* no drag on big screens: the scroll turns it */
   .ed-projects.is-scroll-swap .ed-cyl-stage {
     cursor: default;
