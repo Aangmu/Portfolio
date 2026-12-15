@@ -1,0 +1,63 @@
+/* ============================================
+   Version 02 – design system
+   Every colour, font and size the editorial site uses lives here.
+   ============================================ */
+:root {
+  /* palette */
+  --pink: #e8c2cd;      /* dusty pink – main identity */
+  --blush: #f4dce3;     /* soft blush – secondary panels */
+  --ivory: #f3efe5;     /* warm ivory – editorial paper */
+  --mauve: #b79da8;     /* muted mauve – supporting backgrounds */
+  --burgundy: #692b40;  /* deep burgundy – main accent */
+  --charcoal: #292929;  /* charcoal – dark sections, body text */
+  --sage: #899487;      /* muted sage – small accents */
+
+  --paper: #fbf8f1;     /* the lightest paper, for notes and frames */
+  --ink-soft: #3a3436;  /* secondary text on light backgrounds */
+
+  /* fonts */
+  --f-script: 'Pinyon Script', 'Snell Roundhand', cursive;
+  --f-serif: 'Cormorant Garamond', Georgia, serif;
+  --f-sans: 'DM Sans', system-ui, sans-serif;
+  --f-hand: 'Caveat', cursive;
+  --f-mono: 'Courier Prime', 'Courier New', monospace;
+
+  /* type scale (fluid: grows with the screen, within limits) */
+  --t-giant: clamp(5.5rem, 17vw, 15rem);
+  --t-display: clamp(2.6rem, 6vw, 5rem);
+  --t-title: clamp(1.7rem, 3vw, 2.4rem);
+  --t-lead: clamp(1.15rem, 1.6vw, 1.35rem);
+  --t-body: 1rem;
+  --t-small: 0.95rem;
+  --t-label: 0.8rem;
+
+  /* layout */
+  --max: 1240px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --section-y: clamp(72px, 11vw, 140px);
+
+  /* paper */
+  --grain: url('../../assets/textures/grain.webp');
+
+  /* fluted (reeded) glass: soft vertical ribs, each with a light edge and a
+     shadowed edge, plus a gentle light sweep. Layer it over a flat colour. */
+  --fluted:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.18) 0,
+      rgba(255, 255, 255, 0.05) 3px,
+      rgba(255, 255, 255, 0) 10px,
+      rgba(105, 43, 64, 0.025) 17px,
+      rgba(105, 43, 64, 0.045) 21px,
+      rgba(255, 255, 255, 0.18) 22px
+    ),
+    linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0) 20%,
+      rgba(255, 255, 255, 0.14) 45%,
+      rgba(255, 255, 255, 0) 70%
+    );
+  --shadow-paper: 0 2px 4px rgba(41, 41, 41, 0.12), 0 8px 18px rgba(41, 41, 41, 0.08);
+  --shadow-lift: 0 6px 10px rgba(41, 41, 41, 0.14), 0 18px 34px rgba(41, 41, 41, 0.12);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

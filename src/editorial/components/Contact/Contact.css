@@ -1,0 +1,160 @@
+/* ============================================
+   Contact – the postcard
+   ============================================ */
+.ed-contact {
+  background: var(--pink);
+  background-image: var(--grain);
+}
+
+.ed-contact .ed-heading {
+  max-width: 820px;
+}
+
+.ed-postcard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 56px;
+  background: var(--paper);
+  background-image: var(--grain);
+  box-shadow: var(--shadow-lift);
+  transform: rotate(-0.6deg);
+}
+
+.ed-postcard-message {
+  display: flex;
+  flex-direction: column;
+  padding: 48px 44px;
+  border-right: 1px solid rgba(41, 41, 41, 0.15);
+}
+
+.ed-postcard-text {
+  font-family: var(--f-serif);
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  line-height: 1.35;
+}
+
+.ed-postcard-sign {
+  margin-top: auto;
+  padding-top: 40px;
+  font-size: 1.6rem;
+  color: var(--burgundy);
+  transform: rotate(-3deg);
+  transform-origin: left;
+}
+
+.ed-postcard-name {
+  font-family: var(--f-script);
+  font-size: 3.2rem;
+  line-height: 1;
+  color: var(--burgundy);
+}
+
+/* ---------- address side ---------- */
+.ed-postcard-address {
+  position: relative;
+  padding: 130px 44px 48px;
+  font-style: normal;
+}
+
+/* stamp with a perforated edge (holes show the card through them) */
+.ed-stamp {
+  position: absolute;
+  top: 28px;
+  right: 32px;
+  width: 74px;
+  height: 88px;
+  padding: 7px;
+  background: radial-gradient(circle, transparent 1.8px, var(--blush) 2.3px) -3px -3px / 7px 7px;
+  filter: drop-shadow(0 1px 1px rgba(41, 41, 41, 0.25));
+  transform: rotate(4deg);
+}
+
+.ed-stamp-art {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--burgundy);
+}
+
+.ed-stamp-art .ed-star {
+  color: var(--pink);
+}
+
+.ed-postmark {
+  position: absolute;
+  top: 46px;
+  right: 92px;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border: 1.5px solid rgba(105, 43, 64, 0.55);
+  border-radius: 50%;
+  color: var(--burgundy);
+  transform: rotate(-14deg);
+}
+
+.ed-address-lines li {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(41, 41, 41, 0.2);
+}
+
+.ed-address-lines .ed-label {
+  color: var(--burgundy);
+}
+
+.ed-address-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+
+.ed-address-value a {
+  font-family: var(--f-serif);
+  font-size: 1.2rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.ed-address-value a:hover {
+  color: var(--burgundy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ed-copy {
+  min-height: 32px;
+  color: #5f6b5d;
+}
+
+.ed-copy:hover {
+  color: var(--burgundy);
+}
+
+@media (max-width: 860px) {
+  .ed-postcard {
+    grid-template-columns: 1fr;
+    transform: none;
+  }
+
+  .ed-postcard-message {
+    padding: 36px 26px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(41, 41, 41, 0.15);
+  }
+
+  .ed-postcard-address {
+    padding: 120px 26px 36px;
+  }
+
+  .ed-address-lines li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}

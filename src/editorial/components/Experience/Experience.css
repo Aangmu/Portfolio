@@ -1,0 +1,102 @@
+/* ============================================
+   Section 06 – Experience (hidden while empty)
+   ============================================ */
+.ed-experience {
+  background: var(--blush);
+  background-image: var(--grain);
+}
+
+.ed-experience-list {
+  display: grid;
+  gap: 40px;
+  margin-top: 56px;
+}
+
+.ed-job {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) 2fr;
+  gap: 40px;
+  padding: 40px;
+  background: var(--paper);
+  background-image: var(--grain);
+  box-shadow: var(--shadow-paper);
+}
+
+.ed-job-clip {
+  top: -18px;
+  left: 40px;
+}
+
+.ed-job-dates {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--burgundy);
+  color: var(--burgundy);
+}
+
+.ed-job-org {
+  margin-top: 14px;
+  font-family: var(--f-serif);
+  font-weight: 500;
+  font-size: var(--t-title);
+  line-height: 1.05;
+}
+
+.ed-job-role {
+  margin-top: 6px;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--burgundy);
+}
+
+.ed-job-current {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 4px 10px;
+  border: 2px solid var(--burgundy);
+  color: var(--burgundy);
+  transform: rotate(-6deg);
+}
+
+.ed-job-body {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  padding-left: 40px;
+  border-left: 1px solid rgba(105, 43, 64, 0.2);
+}
+
+.ed-job-body h4 {
+  color: var(--burgundy);
+  font-weight: 400;
+}
+
+.ed-job-body ul,
+.ed-job-body p {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.ed-job-body li::before {
+  content: '— ';
+  color: var(--burgundy);
+}
+
+@media (max-width: 860px) {
+  .ed-job {
+    grid-template-columns: 1fr;
+    padding: 30px 24px;
+    gap: 24px;
+  }
+
+  .ed-job-body {
+    grid-template-columns: 1fr;
+    padding-left: 0;
+    padding-top: 24px;
+    border-left: 0;
+    border-top: 1px solid rgba(105, 43, 64, 0.2);
+  }
+}

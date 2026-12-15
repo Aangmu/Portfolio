@@ -1,0 +1,39 @@
+.ed-footer {
+  background: var(--charcoal);
+  color: var(--ivory);
+  padding-block: 44px;
+}
+
+.ed-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.ed-footer-name {
+  font-family: var(--f-script);
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--pink);
+}
+
+.ed-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+}
+
+.ed-footer a {
+  display: inline-block;
+  padding: 8px 0;
+  color: var(--ivory);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(243, 239, 229, 0.4);
+}
+
+.ed-footer a:hover {
+  color: var(--pink);
+  border-color: var(--pink);
+}

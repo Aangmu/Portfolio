@@ -1,0 +1,171 @@
+/* ============================================
+   Section 03 – What I do (dark panel)
+   ============================================ */
+.ed-what {
+  background: var(--charcoal);
+  color: var(--ivory);
+  overflow: hidden;
+}
+
+.ed-what .ed-section-label,
+.ed-what .ed-heading em {
+  color: var(--pink);
+}
+
+.ed-what-heading {
+  max-width: 640px;
+}
+
+/* an uneven grid: big piece, tall piece, three smaller ones */
+.ed-what-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(110px, auto);
+  gap: 22px;
+  margin-top: 64px;
+}
+
+.ed-what-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border: 1px solid rgba(243, 239, 229, 0.18);
+  transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), background-color 0.35s var(--ease);
+}
+
+.ed-what-item:hover {
+  transform: translateY(-5px);
+  border-color: var(--pink);
+}
+
+.ed-what-item:hover .ed-what-icon {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+/* placement and finish of each piece */
+.ed-what-item--1 {
+  grid-column: 1 / span 7;
+  grid-row: span 2;
+  justify-content: flex-end;
+  background: var(--pink);
+  color: var(--charcoal);
+  border-color: transparent;
+}
+
+.ed-what-item--2 {
+  grid-column: 8 / span 5;
+  grid-row: span 2;
+  margin-top: 48px;
+}
+
+.ed-what-item--3 {
+  grid-column: 1 / span 4;
+  grid-row: span 2;
+  margin-right: 20px;
+}
+
+.ed-what-item--4 {
+  grid-column: 5 / span 4;
+  grid-row: span 2;
+  background: var(--ivory);
+  background-image: var(--grain);
+  color: var(--charcoal);
+  border-color: transparent;
+  transform: rotate(-1.2deg);
+  margin-top: 30px;
+}
+
+.ed-what-item--4:hover {
+  transform: rotate(0deg) translateY(-5px);
+}
+
+.ed-what-item--5 {
+  grid-column: 9 / span 4;
+  grid-row: span 2;
+}
+
+.ed-what-icon {
+  width: 42px;
+  height: 42px;
+  color: var(--pink);
+  transition: transform 0.35s var(--ease);
+}
+
+.ed-what-item--1 .ed-what-icon,
+.ed-what-item--4 .ed-what-icon {
+  color: var(--burgundy);
+}
+
+.ed-what-label {
+  margin-top: 22px;
+  opacity: 0.9;
+}
+
+.ed-what-title {
+  margin-top: 8px;
+  font-family: var(--f-serif);
+  font-weight: 500;
+  font-size: var(--t-title);
+  line-height: 1.05;
+}
+
+.ed-what-item--1 .ed-what-title {
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  font-style: italic;
+  color: var(--burgundy);
+}
+
+.ed-what-text {
+  margin-top: 12px;
+  max-width: 420px;
+  font-size: var(--t-small);
+  line-height: 1.65;
+  opacity: 0.85;
+}
+
+.ed-what-star {
+  position: absolute;
+  right: var(--gutter);
+  top: calc(var(--section-y) * 0.6);
+  color: var(--pink);
+}
+
+/* ---------- tablet ---------- */
+@media (max-width: 900px) {
+  .ed-what-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .ed-what-item {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    margin: 0 !important;
+  }
+
+  .ed-what-item--1 {
+    grid-column: 1 / -1 !important;
+    min-height: 260px;
+  }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 560px) {
+  .ed-what-grid {
+    grid-template-columns: 1fr;
+    margin-top: 40px;
+  }
+
+  .ed-what-item {
+    padding: 24px;
+  }
+
+  .ed-what-item--1 {
+    min-height: 220px;
+  }
+
+  .ed-what-star {
+    display: none;
+  }
+}

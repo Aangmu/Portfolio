@@ -1,0 +1,202 @@
+/* ============================================
+   Section 04 – Skills: torn notes on a board
+   ============================================ */
+.ed-skills {
+  background: var(--blush);
+  background-image: var(--grain);
+}
+
+.ed-skills-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.7fr) 2.3fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.ed-skills-heading {
+  position: sticky;
+  top: 110px;
+}
+
+/* the board: three columns, notes sit at different heights */
+.ed-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px 26px;
+  align-items: start;
+}
+
+.ed-note {
+  position: relative;
+  filter: drop-shadow(0 3px 4px rgba(41, 41, 41, 0.14));
+  transition: filter 0.3s var(--ease);
+}
+
+.ed-note--2 { margin-top: 46px; }
+.ed-note--3 { margin-top: 14px; }
+.ed-note--4 { margin-top: -10px; }
+.ed-note--5 { margin-top: 30px; }
+
+.ed-note.is-open {
+  z-index: 3;
+  filter: drop-shadow(0 10px 14px rgba(41, 41, 41, 0.2));
+}
+
+.ed-note-paper {
+  background: var(--paper);
+  background-image: var(--grain);
+  /* torn bottom edge */
+  clip-path: polygon(
+    0 0, 100% 0, 100% calc(100% - 7px), 93% calc(100% - 2px), 85% calc(100% - 8px),
+    76% calc(100% - 3px), 67% calc(100% - 9px), 58% calc(100% - 2px), 49% calc(100% - 7px),
+    40% calc(100% - 1px), 31% calc(100% - 8px), 22% calc(100% - 3px), 13% calc(100% - 9px),
+    5% calc(100% - 2px), 0 calc(100% - 6px)
+  );
+}
+
+.ed-note--2 .ed-note-paper,
+.ed-note--4 .ed-note-paper {
+  background-color: var(--ivory);
+}
+
+.ed-note--3 .ed-note-paper {
+  background-color: #f9e8ee;
+}
+
+.ed-note-toggle {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'number meta'
+    'title title';
+  align-items: baseline;
+  gap: 10px 10px;
+  width: 100%;
+  padding: 24px 22px 28px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ed-note-toggle:focus-visible {
+  outline-offset: -6px;
+}
+
+.ed-note-number {
+  grid-area: number;
+  color: var(--burgundy);
+}
+
+.ed-note-title {
+  grid-area: title;
+  font-family: var(--f-serif);
+  font-weight: 500;
+  font-size: 1.75rem;
+  line-height: 1.05;
+  transition: color 0.2s ease;
+}
+
+.ed-note-toggle:hover .ed-note-title {
+  color: var(--burgundy);
+}
+
+.ed-note-meta {
+  grid-area: meta;
+  justify-self: end;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  color: #5f6b5d;
+  white-space: nowrap;
+}
+
+.ed-note-sign {
+  font-family: var(--f-serif);
+  font-size: 1.5rem;
+  line-height: 0;
+  color: var(--burgundy);
+}
+
+.ed-note-panel {
+  overflow: hidden;
+}
+
+.ed-note-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 0;
+  margin: 0 22px;
+  padding: 14px 0 6px;
+  border-top: 1px dashed rgba(105, 43, 64, 0.3);
+  font-size: 0.95rem;
+}
+
+.ed-note-skills li:not(:last-child)::after {
+  content: '·';
+  margin: 0 9px;
+  color: var(--burgundy);
+}
+
+.ed-note-empty {
+  margin: 0 22px;
+  padding: 12px 0 4px;
+  border-top: 1px dashed rgba(105, 43, 64, 0.3);
+}
+
+.ed-note-hand {
+  margin: 6px 22px 0;
+  font-size: 1.25rem;
+  color: var(--burgundy);
+  transform: rotate(-2deg);
+  transform-origin: left;
+}
+
+.ed-note-panel > :last-child {
+  padding-bottom: 26px;
+}
+
+.ed-note-tape {
+  top: -12px;
+  left: 22px;
+  rotate: -6deg;
+  width: 76px;
+}
+
+.ed-note-clip {
+  top: -20px;
+  right: 26px;
+}
+
+/* ---------- tablet ---------- */
+@media (max-width: 1024px) {
+  .ed-skills-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .ed-skills-heading {
+    position: static;
+  }
+
+  .ed-notes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 560px) {
+  .ed-notes {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .ed-note--2,
+  .ed-note--3,
+  .ed-note--4,
+  .ed-note--5 {
+    margin-top: 0;
+  }
+
+  .ed-note:nth-child(even) {
+    margin-left: 18px;
+  }
+}

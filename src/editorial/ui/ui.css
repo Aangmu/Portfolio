@@ -1,0 +1,78 @@
+/* ============================================
+   Version 02 – shared scrapbook pieces
+   ============================================ */
+
+/* washi tape */
+.ed-tape {
+  position: absolute;
+  display: block;
+  width: 96px;
+  height: 26px;
+  opacity: 0.85;
+  box-shadow: 0 1px 2px rgba(41, 41, 41, 0.12);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ed-tape--pink {
+  background: repeating-linear-gradient(-45deg, #e3aebd 0 7px, #ebbfcc 7px 14px);
+}
+
+.ed-tape--sage {
+  background: repeating-linear-gradient(-45deg, #a9b2a6 0 7px, #b8c0b5 7px 14px);
+}
+
+.ed-tape--ivory {
+  background: rgba(251, 248, 241, 0.85);
+  border-left: 1px dashed rgba(41, 41, 41, 0.12);
+  border-right: 1px dashed rgba(41, 41, 41, 0.12);
+}
+
+.ed-clip {
+  position: absolute;
+  width: 16px;
+  color: #8e8a8c;
+  filter: drop-shadow(1px 1px 0 rgba(41, 41, 41, 0.2));
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ed-star {
+  display: inline-block;
+  color: var(--burgundy);
+}
+
+.ed-icon {
+  width: 40px;
+  height: 40px;
+}
+
+/* empty photo frame (hatched, like an unfilled slot in an album) */
+.ed-frame-empty {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: repeating-linear-gradient(-45deg, rgba(105, 43, 64, 0.07) 0 7px, rgba(105, 43, 64, 0.02) 7px 14px);
+  border: 1px dashed rgba(105, 43, 64, 0.35);
+  font-family: var(--f-hand);
+  font-size: 1.2rem;
+  color: var(--burgundy);
+  opacity: 0.85;
+}
+
+/* section headings */
+.ed-section-label {
+  display: flex;
+  gap: 10px;
+  color: var(--burgundy);
+  margin-bottom: 18px;
+}
+
+.ed-section-aside {
+  margin-top: 14px;
+  font-size: 1.35rem;
+  color: var(--burgundy);
+  transform: rotate(-2deg);
+  transform-origin: left;
+}
